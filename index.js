@@ -300,6 +300,11 @@ function openProjectModal(projectName) {
   };
   const data = { ...(projectData[projectName] || {}), ...(document.documentElement.lang === "fr" ? translations[projectName] : {}) };
   const images = data.images || [];
+  const preview = document.getElementById("lumenPreview");
+  preview.hidden = projectName !== "Lumen";
+  const video = document.getElementById("lumenPreviewVideo");
+  video.hidden = preview.hidden || !data.video;
+  if (!video.hidden && video.getAttribute("src") !== data.video) video.src = data.video;
   document.querySelector(".pmodal-gallery-main").parentElement.hidden = images.length === 0;
 
   document.getElementById("pModalLang").textContent        = data.lang        || "// project";
@@ -370,7 +375,18 @@ function openProjectModal(projectName) {
   lucide.createIcons();
 }
 
-function closeProjectModal() { document.getElementById("projectModal").classList.remove("open"); }
+function closeProjectModal() {
+  document.getElementById("lumenPreviewVideo").pause();
+  document.getElementById("projectModal").classList.remove("open");
+}
+
+const lumenPreviewPanel = document.querySelector(".lumen-preview-panel");
+document.getElementById("lumenPreviewTheme").addEventListener("change", event => {
+  lumenPreviewPanel.dataset.theme = event.target.value;
+});
+document.getElementById("lumenPreviewAccent").addEventListener("input", event => {
+  lumenPreviewPanel.style.setProperty("--lumen-accent", event.target.value);
+});
 document.getElementById("projectModal").addEventListener("click", e => {
   if (e.target.id === "projectModal") closeProjectModal();
 });

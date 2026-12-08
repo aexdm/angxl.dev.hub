@@ -628,6 +628,24 @@
         <p class="pmodal-subtitle" id="pModalIntro">Short intro here.</p>
         <div class="pmodal-divider"></div>
         <p class="pmodal-desc" id="pModalDescription">Description goes here.</p>
+        <section id="lumenPreview" class="lumen-preview" hidden aria-labelledby="lumenPreviewTitle">
+          <h3 id="lumenPreviewTitle" data-en="Lumen interface demo" data-fr="Démo de l’interface Lumen">Lumen interface demo</h3>
+          <div class="lumen-preview-panel" data-theme="dark">
+            <label>
+              <span data-en="Theme" data-fr="Thème">Theme</span>
+              <select id="lumenPreviewTheme">
+                <option value="dark" data-en="Dark" data-fr="Sombre">Dark</option>
+                <option value="light" data-en="Light" data-fr="Clair">Light</option>
+              </select>
+            </label>
+            <label>
+              <span data-en="Accent color" data-fr="Couleur d’accent">Accent color</span>
+              <input id="lumenPreviewAccent" type="color" value="#ac80f5">
+            </label>
+            <p class="lumen-preview-sample" data-en="Appearance preview" data-fr="Aperçu de l’apparence">Appearance preview</p>
+          </div>
+          <video id="lumenPreviewVideo" controls playsinline preload="metadata" hidden></video>
+        </section>
         <div class="pmodal-divider"></div>
         <div class="pmodal-roadmap-label">// roadmap</div>
         <div class="pmodal-tabs" id="pModalTabBtns"></div>

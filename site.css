@@ -191,14 +191,20 @@ kbd { font: 11px var(--mono); color: var(--muted); }
 .skills-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32px; }
 .skills-list h3 { font-size: 15px; margin-bottom: 12px; }
 .skills-list p { color: var(--secondary); font-size: 14px; line-height: 1.9; }
-.work-list { display: grid; gap: 24px; }
-.work-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-.work-item:last-child { border: 0; padding-bottom: 0; }
-.work-item img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: var(--bg); border-radius: 6px; border: 1px solid var(--line); }
-.work-item h3 { font-size: 17px; }
-.work-item h3 a:hover { color: var(--accent); }
-.work-item p { font-size: 14px; color: var(--secondary); margin-top: 6px; }
-.work-item .work-tech { font: 11px/1.7 var(--mono); color: var(--muted); }
+.profile-section.project-showcase { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.work-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.work-item { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.work-item--featured { display: grid; grid-column: 1 / -1; grid-template-columns: 3fr 2fr; }
+.work-cover { display: block; min-width: 0; }
+.work-cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--bg); border-radius: 9px 9px 0 0; }
+.work-item--featured .work-cover img { height: 100%; border-radius: 9px 0 0 9px; }
+.work-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px; }
+.work-copy h3 { font-size: 21px; line-height: 1.25; }
+.work-copy p { font-size: 14px; color: var(--secondary); }
+.work-copy .work-tech { font: 11px/1.7 var(--mono); color: var(--muted); }
+.work-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: auto; padding-top: 6px; }
+.work-source { font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.work-source:hover { color: var(--accent); }
 .contact-details { margin: 0; }
 .contact-details div { display: grid; grid-template-columns: 100px 1fr; gap: 24px; padding: 9px 0; font-size: 15px; }
 .contact-details dt { color: var(--muted); }
@@ -287,7 +293,9 @@ kbd { font: 11px var(--mono); color: var(--muted); }
   .profile-actions { margin-top: 24px; }
   .profile-section { grid-template-columns: 1fr; gap: 20px; padding-block: 24px; }
   .skills-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .work-item { gap: 16px; }
+  .work-list { grid-template-columns: 1fr; }
+  .work-item--featured { display: flex; }
+  .work-item--featured .work-cover img { height: auto; border-radius: 9px 9px 0 0; }
   .contact-details div { grid-template-columns: 64px 1fr; gap: 16px; font-size: 13px; }
   .dialog-header, .dialog-body { padding: 16px; }
   .dialog-body h2 { font-size: 25px; }
@@ -298,9 +306,6 @@ kbd { font: 11px var(--mono); color: var(--muted); }
   .primary-nav { gap: 20px; }
   .intro h1 { font-size: 37px; }
   .project-meta { flex-wrap: wrap; gap: 4px; }
-}
-@media (max-width: 480px) {
-  .work-item { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -316,7 +321,10 @@ kbd { font: 11px var(--mono); color: var(--muted); }
   .profile-intro .page-lead { font-size: 15pt; }
   .profile-section { grid-template-columns: 120px 1fr; gap: 24px; padding: 18px 0; }
   .profile-section > h2 { font-size: 13pt; }
-  .work-item { break-inside: avoid; gap: 16px; padding-bottom: 16px; }
+  .work-item { break-inside: avoid; }
+  .work-item--featured { display: flex; }
+  .work-item--featured .work-cover img { height: auto; }
+  .work-copy { padding: 12px; }
   .work-list { gap: 16px; }
   .skills-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .work-item p, .skills-list p, .profile-summary, .contact-details div { font-size: 10pt; }

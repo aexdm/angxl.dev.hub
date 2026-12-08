@@ -21,11 +21,53 @@
     <div class="page-top"><a href="perso.html" data-en="← Personal site" data-fr="← Site personnel">← Site personnel</a></div>
     <section class="profile-intro" aria-labelledby="profile-title"><div><h1 class="page-title" id="profile-title">Adam</h1><p class="page-lead" data-en="Developer · first-year BTS SIO student · SISR" data-fr="Développeur · étudiant en première année de BTS SIO, option SISR">Développeur · étudiant en première année de BTS SIO, option SISR</p></div><div class="profile-actions"><a class="button button--primary" href="mailto:adamchettouh63@gmail.com" data-en="Get in touch ↗" data-fr="Me contacter ↗">Me contacter ↗</a><button class="button" type="button" data-print hidden data-en="Print profile" data-fr="Imprimer le profil">Imprimer le profil</button></div></section>
     <section class="profile-section" id="profil" aria-labelledby="summary-title"><h2 id="summary-title" data-en="A short introduction" data-fr="En quelques mots">En quelques mots</h2><div class="profile-summary"><p data-en="I’m in my first year of BTS SIO, specializing in IT infrastructure, systems and networks (SISR). Alongside my studies, I build websites, small Luau games, and personal tools." data-fr="Je suis en première année de BTS SIO, option Solutions d’infrastructure, systèmes et réseaux (SISR). En parallèle de mes études, je développe des sites web, de petits jeux Luau et des outils personnels.">Je suis en première année de BTS SIO, option Solutions d’infrastructure, systèmes et réseaux (SISR). En parallèle de mes études, je développe des sites web, de petits jeux Luau et des outils personnels.</p><p data-en="I’m looking for an alternance around Nantes starting in the 2027 academic year, in web or software development. I’m also continuing to learn C#." data-fr="Je recherche une alternance autour de Nantes pour la rentrée 2027, en développement web ou logiciel. Je continue également à apprendre C#.">Je recherche une alternance autour de Nantes pour la rentrée 2027, en développement web ou logiciel. Je continue également à apprendre C#.</p></div></section>
-    <section class="profile-section" id="projets" aria-labelledby="projects-title"><h2 id="projects-title" data-en="Selected projects" data-fr="Projets sélectionnés">Projets sélectionnés</h2><div class="work-list">
-      <article class="work-item"><a href="https://github.com/aexdm/client-portfolio" data-project="client" aria-label="Client Portfolio details"><img src="images/showcase-1.png" alt="Client Portfolio homepage" loading="lazy"></a><div><h3><a href="https://github.com/aexdm/client-portfolio" data-project="client">Client Portfolio ↗</a></h3><p data-en="Built a portfolio and custom CMS for a creative client. Includes an authenticated admin panel, project and media management, and Cloudinary integration." data-fr="Création d’un portfolio et d’un CMS sur mesure pour un client créatif. Administration authentifiée, gestion des projets et des médias, intégration Cloudinary.">Création d’un portfolio et d’un CMS sur mesure pour un client créatif. Administration authentifiée, gestion des projets et des médias, intégration Cloudinary.</p><p class="work-tech">PHP · JavaScript · Cloudinary</p></div></article>
-      <article class="work-item"><a href="https://github.com/aexdm/angxl.dev.hub" data-project="site" aria-label="Personal website details"><img src="images/showcase-perso1.png" alt="Earlier personal website design" loading="lazy"></a><div><h3><a href="https://github.com/aexdm/angxl.dev.hub" data-project="site" data-en="Personal website ↗" data-fr="Site personnel ↗">Site personnel ↗</a></h3><p data-en="Designed and developed this portfolio, with a live activity feed, project galleries, and keyboard navigation." data-fr="Conception et développement de ce portfolio : activité en direct, galeries de projets et navigation au clavier.">Conception et développement de ce portfolio : activité en direct, galeries de projets et navigation au clavier.</p><p class="work-tech">HTML · CSS · JavaScript · Cloudflare D1 · Discord OAuth</p></div></article>
-      <article class="work-item"><a href="https://www.roblox.com/games/132429881613824/ABYSS-WORLD-HOTU" data-project="hotu" aria-label="Heart of the Unreturned details"><img src="images/hotu1.png" alt="Heart of the Unreturned game world" loading="lazy"></a><div><h3><a href="https://www.roblox.com/games/132429881613824/ABYSS-WORLD-HOTU" data-project="hotu">Heart of the Unreturned ↗</a></h3><p data-en="Contributed to a team-built Roblox parkour game inspired by Abyss World. My contribution focused mainly on bug fixes. The game includes momentum-based movement and multi-zone maps." data-fr="Participation à un jeu de parkour Roblox en équipe, inspiré d’Abyss World. Ma contribution porte surtout sur la correction de bugs. Le jeu propose un système d’élan et plusieurs zones.">Participation à un jeu de parkour Roblox en équipe, inspiré d’Abyss World. Ma contribution porte surtout sur la correction de bugs. Le jeu propose un système d’élan et plusieurs zones.</p><p class="work-tech">Lua · Roblox · <span data-en="Past contribution : no longer involved" data-fr="Ancienne contribution : je ne participe plus au projet">Ancienne contribution : je ne participe plus au projet</span></p></div></article>
-    </div></section>
+    <section class="profile-section project-showcase" id="projets" aria-labelledby="projects-title">
+      <h2 id="projects-title" data-en="Selected projects" data-fr="Projets sélectionnés">Projets sélectionnés</h2>
+      <div class="work-list">
+        <article class="work-item work-item--featured">
+          <a class="work-cover" href="https://github.com/aexdm/client-portfolio" data-project="client">
+            <img src="images/showcase-1.png" alt="Portfolio client, capture anonymisée" data-alt-en="Client portfolio, anonymized screenshot" data-alt-fr="Portfolio client, capture anonymisée" loading="lazy">
+          </a>
+          <div class="work-copy">
+            <h3>Client Portfolio</h3>
+            <p data-en="I built a portfolio and a PHP CMS so the client could update projects, images, and videos independently. I implemented the admin sign-in and connected the media library to Cloudinary." data-fr="J’ai créé un portfolio et un CMS en PHP pour que le client puisse modifier ses projets, images et vidéos en autonomie. J’ai développé la connexion à l’administration et intégré Cloudinary à la médiathèque.">J’ai créé un portfolio et un CMS en PHP pour que le client puisse modifier ses projets, images et vidéos en autonomie. J’ai développé la connexion à l’administration et intégré Cloudinary à la médiathèque.</p>
+            <p class="work-tech">PHP · JavaScript · Cloudinary</p>
+            <div class="work-links">
+              <a class="button" href="https://github.com/aexdm/client-portfolio" data-project="client" data-en="Project details" data-fr="Détails du projet">Détails du projet</a>
+              <a class="work-source" href="https://github.com/aexdm/client-portfolio">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-item">
+          <a class="work-cover" href="https://github.com/aexdm/angxl.dev.hub" data-project="site">
+            <img src="images/showcase-perso1.png" alt="Ancienne version de mon portfolio" data-alt-en="Earlier version of my portfolio" data-alt-fr="Ancienne version de mon portfolio" loading="lazy">
+          </a>
+          <div class="work-copy">
+            <h3 data-en="Personal website" data-fr="Site personnel">Site personnel</h3>
+            <p data-en="I built and deployed this bilingual portfolio on Cloudflare Pages. The guestbook uses Cloudflare D1 for messages and Discord OAuth for sign-in." data-fr="J’ai créé ce portfolio bilingue et l’ai déployé sur Cloudflare Pages. Le livre d’or stocke ses messages dans Cloudflare D1 et utilise Discord OAuth pour la connexion.">J’ai créé ce portfolio bilingue et l’ai déployé sur Cloudflare Pages. Le livre d’or stocke ses messages dans Cloudflare D1 et utilise Discord OAuth pour la connexion.</p>
+            <p class="work-tech">JavaScript · Cloudflare Pages · D1 · Discord OAuth</p>
+            <div class="work-links">
+              <a class="button" href="https://github.com/aexdm/angxl.dev.hub" data-project="site" data-en="Project details" data-fr="Détails du projet">Détails du projet</a>
+              <a class="work-source" href="https://github.com/aexdm/angxl.dev.hub">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-item">
+          <a class="work-cover" href="https://www.roblox.com/games/132429881613824/ABYSS-WORLD-HOTU" data-project="hotu">
+            <img src="images/hotu1.png" alt="Une zone du jeu Heart of the Unreturned" data-alt-en="An area from Heart of the Unreturned" data-alt-fr="Une zone du jeu Heart of the Unreturned" loading="lazy">
+          </a>
+          <div class="work-copy">
+            <h3>Heart of the Unreturned</h3>
+            <p data-en="I helped a small team find and fix bugs in this Roblox parkour game, which features momentum-based movement and several zones." data-fr="J’ai aidé une petite équipe à repérer et corriger des bugs dans ce jeu de parkour Roblox, qui propose un système d’élan et plusieurs zones.">J’ai aidé une petite équipe à repérer et corriger des bugs dans ce jeu de parkour Roblox, qui propose un système d’élan et plusieurs zones.</p>
+            <p class="work-tech">Lua · Roblox</p>
+            <div class="work-links">
+              <a class="button" href="https://www.roblox.com/games/132429881613824/ABYSS-WORLD-HOTU" data-project="hotu" data-en="Project details" data-fr="Détails du projet">Détails du projet</a>
+              <a class="work-source" href="https://www.roblox.com/games/132429881613824/ABYSS-WORLD-HOTU" data-en="Play on Roblox ↗" data-fr="Jouer sur Roblox ↗">Jouer sur Roblox ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
     <section class="profile-section" id="competences" aria-labelledby="skills-title"><h2 id="skills-title" data-en="Technical skills" data-fr="Compétences techniques">Compétences techniques</h2><div class="skills-list"><div><h3 data-en="Languages" data-fr="Langages">Langages</h3><p>JavaScript · PHP · Lua/Luau<br>HTML · CSS · C# · Python<br><span data-en="Continuing to learn C#" data-fr="Approfondissement de C#">Approfondissement de C#</span></p></div><div><h3>Web &amp; back-end</h3><p>HTML · CSS<br>Node.js · Express · SQLite<br>REST APIs · OAuth</p></div><div><h3 data-en="Tools & collaboration" data-fr="Outils et collaboration">Outils et collaboration</h3><p>Git · GitHub · VS Code<br>Linux · WSL<br>Premiere Pro · Krita</p></div></div></section>
     <section class="profile-section" id="contact" aria-labelledby="profile-contact-title"><h2 id="profile-contact-title">Contact</h2><dl class="contact-details"><div><dt>Email</dt><dd><a href="mailto:adamchettouh63@gmail.com">adamchettouh63@gmail.com ↗</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/aexdm" target="_blank" rel="noopener noreferrer">github.com/aexdm ↗</a></dd></div><div><dt>Discord</dt><dd><a href="https://discord.com/users/853310319002517524" target="_blank" rel="noopener noreferrer">@aexdm ↗</a></dd></div></dl></section>
   </main>
