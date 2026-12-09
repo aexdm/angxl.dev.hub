@@ -631,7 +631,7 @@
         <section id="lumenPreview" class="lumen-preview" hidden aria-labelledby="lumenPreviewTitle">
           <h3 id="lumenPreviewTitle" data-en="Lumen interface demo" data-fr="Démo de l’interface Lumen">Lumen interface demo</h3>
           <div class="lumen-preview-panel" data-theme="dark">
-            <div class="lumen-window-title">Lumen</div>
+            <div class="lumen-window-title">Lumen · UI preview</div>
             <label class="lumen-search">
               <span data-en="Search controls" data-fr="Rechercher un réglage">Search controls</span>
               <input id="lumenSearch" type="search" autocomplete="off">
@@ -639,10 +639,244 @@
             <p id="lumenSearchEmpty" role="status" hidden data-en="No matching controls." data-fr="Aucun réglage trouvé.">No matching controls.</p>
             <div class="lumen-window-body">
               <div class="lumen-tabs" role="group" aria-label="Lumen">
-                <label><input type="radio" name="lumenPanel" value="layout" checked><span data-en="Layout" data-fr="Disposition">Layout</span></label>
+                <label><input type="radio" name="lumenPanel" value="Combat" checked><span>Combat</span></label>
+                <label><input type="radio" name="lumenPanel" value="Game"><span>Game</span></label>
+                <label><input type="radio" name="lumenPanel" value="Visuals"><span>Visuals</span></label>
+                <label><input type="radio" name="lumenPanel" value="Auto"><span>Auto</span></label>
+                <label><input type="radio" name="lumenPanel" value="Exploit"><span>Exploit</span></label>
+                <label><input type="radio" name="lumenPanel" value="AutoBuilder"><span>AutoBuilder</span></label>
+                <label><input type="radio" name="lumenPanel" value="layout"><span data-en="Layout" data-fr="Disposition">Layout</span></label>
                 <label><input type="radio" name="lumenPanel" value="settings"><span data-en="Settings" data-fr="Réglages">Settings</span></label>
               </div>
-              <div class="lumen-columns lumen-layout">
+              <div class="lumen-columns" data-lumen-panel="Combat">
+                <fieldset>
+                  <legend>Combat Targeting</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Check Mob Targeting Value</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Ignore Players</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Ignore Mobs</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Ignore Allies</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Combat Whitelist</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Player List Whitelisting</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Auto Defense</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Enable Auto Defense</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Enable Notifications</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Send Notifications To Webhook</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Enable Visualizations</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Learn From Manual Parries</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Refine Existing Timings</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Dodge Fallback</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Vent Fallback</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Block Fallback</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Use Invincibility Frames</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Use Auto Parry Frames</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Validate Incoming Animations</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Parry Dodgeables</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Use Prediction</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Use Punishment</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Blatant Roll</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Roll Cancel</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Allow Failure</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Timings</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Ignore Selected Animation</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Attack Assistance</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Auto Feint</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Combat Assistance</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Auto Wisp</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Auto Golden Tongue</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Check If In Combat</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Auto Mantra Followup</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Check If Move Hit</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Auto Ardour</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Auto Flow State</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Delayed Feints</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Animation Speed Changer</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Limit To AP Animations</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Switch Between Speeds</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>AP Breaker (Playground)</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Action Rolling</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>M1 Hold</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Auto Ragdoll Recover</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Feint Flourish</span></label>
+                </fieldset>
+              </div>
+              <div class="lumen-columns" data-lumen-panel="Game" hidden>
+                <fieldset>
+                  <legend>Local Character</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Speedhack</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>CFrame Speed</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Fly</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>NoClip</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Collisions While Knocked</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Tween To Back</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Sticky Attach</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Ignore Players</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Stuck Jump Recovery</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Infinite Jump</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Agility Spoofer</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Boost Agility Directly</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Auto Sprint</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Auto Sprint On Crouch</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Auto Sprint Delay</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Freestylers Band Spoofer</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Konga Clutch Ring Spoofer</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Emote Spoofer</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Max Momentum Spoofer</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Player Monitoring</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Mod Notifications</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Mod Notification Sound</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Void Walker Notifications</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Item Notifications</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Player List Spectating</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Player List Teleport</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Player List Spam Teleport</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Build Stealer</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Show Hidden Players</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Show Roblox Chat</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Show Network Ownership</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Player Proximity Notifications</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Only Allow Voidwalkers</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Play Beep Sound</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Effect Removals</legend>
+                  <label data-lumen-control><input type="checkbox"><span>No Stun</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>No Speed Debuff</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>No Fall Damage</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>No Acid Water</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>No Wind</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>No Attacking Client Checks</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Always Allow Jump</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Instance Removals</legend>
+                  <label data-lumen-control><input type="checkbox"><span>No Echo Modifiers</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>No Kill Bricks</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>No Damage Bricks</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>No Castle Light Barrier</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>No Yun Shul Barrier</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>No Hive Gate</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Info Spoofing</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Enable Info Spoofing</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Spoof Other Players</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Hide Death Information</span></label>
+                </fieldset>
+              </div>
+              <div class="lumen-columns" data-lumen-panel="Visuals" hidden>
+                <fieldset>
+                  <legend>ESP Optimizations</legend>
+                  <label data-lumen-control><input type="checkbox"><span>ESP Limit Updates</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>ESP Split Updates</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>No Persistent ESP</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>World Visuals</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Modify Field Of View</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Modify Ambience</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Original Ambience Color</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Visual Assistance</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Chain Of Perfection Tracker</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Sanity Tracker</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Build Assistance</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Shrine Detection Override</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Visual Removals</legend>
+                  <label data-lumen-control><input type="checkbox"><span>No Fog</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>No Blind</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>No Blur</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>No Shadows</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>No Animated Sea</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Entity overlays</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Player ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Mob ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>NPC ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Chest ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Bag ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Area Marker ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>VOI Boundary ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>VOI Weapon ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Shop ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Job Board ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Artifact ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Windrunner Orb ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Whirlpool ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Explosive Barrel ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Ministry Cache ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Owl Feathers ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Guild Door ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Guild Banner ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Obelisk ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Bone Altar ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Ingredient ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Bone Spear ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Armor Brick ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Bell Meteor ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Rare Obelisk ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Heal Brick ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Mantra Obelisk ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>BR Weapon ESP</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Bell Key ESP</span></label>
+                </fieldset>
+              </div>
+              <div class="lumen-columns" data-lumen-panel="Auto" hidden>
+                <fieldset>
+                  <legend>Attribute</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Auto Charisma Farm</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Auto Intelligence Farm</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Fish Farm</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Auto Fish Farm</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Auto Loot</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Auto Loot</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Loot All Items</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Effect Automation</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Auto Extinguish Fire</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend></legend>
+                  <label data-lumen-control><input type="checkbox"><span>Farm Selected Wish</span></label>
+                </fieldset>
+              </div>
+              <div class="lumen-columns" data-lumen-panel="Exploit" hidden>
+                <fieldset>
+                  <legend>Mob Exploits</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Void Mobs</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Local Character Exploits</legend>
+                  <label data-lumen-control><input type="checkbox"><span>Move While Knocked</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Pathfind Breaker</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Aggressive Mode</span></label>
+                  <label data-lumen-control><input type="checkbox"><span>Show Highlight</span></label>
+                </fieldset>
+              </div>
+              <div class="lumen-columns" data-lumen-panel="AutoBuilder" hidden>
+                <fieldset><legend>Build Controls</legend><label data-lumen-control>Preset Name <input type="text" placeholder="My Build"></label><label data-lumen-control>Sample attribute <input type="range" min="0" max="100" value="0"></label></fieldset>
+              </div>
+              <div class="lumen-columns lumen-layout" data-lumen-panel="layout" hidden>
                 <fieldset>
                   <legend data-en="Display" data-fr="Affichage">Display</legend>
                   <label data-lumen-control><input type="checkbox" class="lumen-show-caption" checked><span data-en="Show caption" data-fr="Afficher la légende">Show caption</span></label>
@@ -656,7 +890,11 @@
                   <div class="lumen-preview-sample"><span data-en="Sample panel" data-fr="Panneau d’exemple">Sample panel</span></div>
                 </fieldset>
               </div>
-              <div class="lumen-columns lumen-settings">
+              <div class="lumen-columns lumen-settings" data-lumen-panel="settings" hidden>
+                <fieldset>
+                  <legend>Cheat Settings</legend>
+                  <label data-lumen-control><input type="checkbox"><span>WalkSpeed Indicator</span></label>
+                </fieldset>
                 <fieldset data-lumen-control>
                   <legend data-en="Theme" data-fr="Thème">Theme</legend>
                   <select id="lumenPreviewTheme" aria-label="Theme / Thème">

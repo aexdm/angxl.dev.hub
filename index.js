@@ -383,14 +383,24 @@ function closeProjectModal() {
 const lumenPreviewPanel = document.querySelector(".lumen-preview-panel");
 const lumenSearch = document.getElementById("lumenSearch");
 const lumenControls = [...lumenPreviewPanel.querySelectorAll("[data-lumen-control]")];
-lumenSearch.addEventListener("input", () => {
+function updateLumenPanels() {
   const query = lumenSearch.value.trim().toLowerCase();
-  lumenPreviewPanel.toggleAttribute("data-searching", Boolean(query));
+  const active = lumenPreviewPanel.querySelector("[name=lumenPanel]:checked").value;
   for (const control of lumenControls) {
     control.hidden = !control.textContent.toLowerCase().includes(query);
   }
+  for (const panel of lumenPreviewPanel.querySelectorAll("[data-lumen-panel]")) {
+    panel.hidden = query ? !panel.querySelector("[data-lumen-control]:not([hidden])") : panel.dataset.lumenPanel !== active;
+  }
   document.getElementById("lumenSearchEmpty").hidden = !query || lumenControls.some(control => !control.hidden);
-});
+}
+lumenSearch.addEventListener("input", updateLumenPanels);
+for (const tab of lumenPreviewPanel.querySelectorAll("[name=lumenPanel]")) {
+  tab.addEventListener("change", () => {
+    lumenSearch.value = "";
+    updateLumenPanels();
+  });
+}
 document.getElementById("lumenPreviewSize").addEventListener("input", event => {
   const height = 64 * event.target.valueAsNumber / 100;
   lumenPreviewPanel.style.setProperty("--lumen-preview-height", `${height}px`);
