@@ -381,6 +381,20 @@ function closeProjectModal() {
 }
 
 const lumenPreviewPanel = document.querySelector(".lumen-preview-panel");
+const lumenSearch = document.getElementById("lumenSearch");
+const lumenControls = [...lumenPreviewPanel.querySelectorAll("[data-lumen-control]")];
+lumenSearch.addEventListener("input", () => {
+  const query = lumenSearch.value.trim().toLowerCase();
+  lumenPreviewPanel.toggleAttribute("data-searching", Boolean(query));
+  for (const control of lumenControls) {
+    control.hidden = !control.textContent.toLowerCase().includes(query);
+  }
+  document.getElementById("lumenSearchEmpty").hidden = !query || lumenControls.some(control => !control.hidden);
+});
+document.getElementById("lumenPreviewSize").addEventListener("input", event => {
+  const height = 64 * event.target.valueAsNumber / 100;
+  lumenPreviewPanel.style.setProperty("--lumen-preview-height", `${height}px`);
+});
 document.getElementById("lumenPreviewTheme").addEventListener("change", event => {
   lumenPreviewPanel.dataset.theme = event.target.value;
 });

@@ -1708,3 +1708,20 @@ input:focus-visible, [role="button"]:focus-visible, [tabindex]:focus-visible {
 .lumen-settings, .lumen-preview-panel:has([value="settings"]:checked) .lumen-layout { display: none; }
 .lumen-preview-panel:has([value="settings"]:checked) .lumen-settings { display: grid; }
 .lumen-preview video { width: 100%; margin-top: 12px; border-radius: 8px; }
+
+.lumen-search { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 4px 2px 8px; }
+.lumen-search input { flex: 1; min-width: 100px; padding: 3px 6px; border: 1px solid var(--lumen-line); background: var(--lumen-inset); color: inherit; font: inherit; }
+.lumen-columns label[hidden], .lumen-columns fieldset[hidden], #lumenSearchEmpty[hidden] { display: none; }
+.lumen-columns input[type="range"] { width: min(80px, 40%); }
+.lumen-preview-panel[data-searching] .lumen-settings,
+.lumen-preview-panel[data-searching] .lumen-layout { display: grid; min-height: 0; }
+.lumen-preview-panel[data-searching] .lumen-tabs,
+.lumen-preview-panel[data-searching] .lumen-columns:not(:has([data-lumen-control]:not([hidden]))),
+.lumen-preview-panel[data-searching] .lumen-layout fieldset:first-child:not(:has([data-lumen-control]:not([hidden]))) { display: none; }
+.lumen-preview-panel[data-searching] .lumen-columns + .lumen-columns { margin-top: 8px; }
+.lumen-preview-sample { min-height: var(--lumen-preview-height, 64px); }
+.lumen-layout:has(.lumen-compact:checked) .lumen-preview-sample { padding: 2px 4px; }
+.lumen-layout:has(.lumen-grid:checked) .lumen-preview-sample {
+  background-image: linear-gradient(var(--lumen-line) 1px, transparent 1px), linear-gradient(90deg, var(--lumen-line) 1px, transparent 1px);
+  background-size: 12px 12px;
+}

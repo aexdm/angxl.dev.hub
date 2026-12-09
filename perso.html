@@ -632,6 +632,11 @@
           <h3 id="lumenPreviewTitle" data-en="Lumen interface demo" data-fr="Démo de l’interface Lumen">Lumen interface demo</h3>
           <div class="lumen-preview-panel" data-theme="dark">
             <div class="lumen-window-title">Lumen</div>
+            <label class="lumen-search">
+              <span data-en="Search controls" data-fr="Rechercher un réglage">Search controls</span>
+              <input id="lumenSearch" type="search" autocomplete="off">
+            </label>
+            <p id="lumenSearchEmpty" role="status" hidden data-en="No matching controls." data-fr="Aucun réglage trouvé.">No matching controls.</p>
             <div class="lumen-window-body">
               <div class="lumen-tabs" role="group" aria-label="Lumen">
                 <label><input type="radio" name="lumenPanel" value="layout" checked><span data-en="Layout" data-fr="Disposition">Layout</span></label>
@@ -640,8 +645,11 @@
               <div class="lumen-columns lumen-layout">
                 <fieldset>
                   <legend data-en="Display" data-fr="Affichage">Display</legend>
-                  <label><input type="checkbox" class="lumen-show-caption" checked><span data-en="Show caption" data-fr="Afficher la légende">Show caption</span></label>
-                  <label><input type="checkbox" class="lumen-show-outline" checked><span data-en="Show outline" data-fr="Afficher le contour">Show outline</span></label>
+                  <label data-lumen-control><input type="checkbox" class="lumen-show-caption" checked><span data-en="Show caption" data-fr="Afficher la légende">Show caption</span></label>
+                  <label data-lumen-control><input type="checkbox" class="lumen-show-outline" checked><span data-en="Show outline" data-fr="Afficher le contour">Show outline</span></label>
+                  <label data-lumen-control><input type="checkbox" class="lumen-compact"><span data-en="Compact spacing" data-fr="Espacement compact">Compact spacing</span></label>
+                  <label data-lumen-control><input type="checkbox" class="lumen-grid"><span data-en="Show grid" data-fr="Afficher la grille">Show grid</span></label>
+                  <label data-lumen-control><span data-en="Preview size" data-fr="Taille de l’aperçu">Preview size</span><input id="lumenPreviewSize" type="range" min="60" max="140" value="100"></label>
                 </fieldset>
                 <fieldset>
                   <legend data-en="Preview" data-fr="Aperçu">Preview</legend>
@@ -649,14 +657,14 @@
                 </fieldset>
               </div>
               <div class="lumen-columns lumen-settings">
-                <fieldset>
+                <fieldset data-lumen-control>
                   <legend data-en="Theme" data-fr="Thème">Theme</legend>
                   <select id="lumenPreviewTheme" aria-label="Theme / Thème">
                     <option value="dark" data-en="Dark" data-fr="Sombre">Dark</option>
                     <option value="light" data-en="Light" data-fr="Clair">Light</option>
                   </select>
                 </fieldset>
-                <fieldset>
+                <fieldset data-lumen-control>
                   <legend data-en="Accent color" data-fr="Couleur d’accent">Accent color</legend>
                   <input id="lumenPreviewAccent" type="color" value="#0055ff" aria-label="Accent color / Couleur d’accent">
                 </fieldset>
