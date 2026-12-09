@@ -383,20 +383,25 @@ function closeProjectModal() {
 const lumenPreviewPanel = document.querySelector(".lumen-preview-panel");
 const lumenSearch = document.getElementById("lumenSearch");
 const lumenControls = [...lumenPreviewPanel.querySelectorAll("[data-lumen-control]")];
+const lumenTabs = [...lumenPreviewPanel.querySelectorAll("[data-lumen-tab]")];
+const lumenPanels = [...lumenPreviewPanel.querySelectorAll("[data-lumen-panel]")];
+const lumenSearchEmpty = document.getElementById("lumenSearchEmpty");
+let activeLumenTab = lumenTabs[0].dataset.lumenTab;
 function updateLumenPanels() {
   const query = lumenSearch.value.trim().toLowerCase();
-  const active = lumenPreviewPanel.querySelector("[name=lumenPanel]:checked").value;
   for (const control of lumenControls) {
     control.hidden = !control.textContent.toLowerCase().includes(query);
   }
-  for (const panel of lumenPreviewPanel.querySelectorAll("[data-lumen-panel]")) {
-    panel.hidden = query ? !panel.querySelector("[data-lumen-control]:not([hidden])") : panel.dataset.lumenPanel !== active;
+  for (const panel of lumenPanels) {
+    panel.hidden = query ? !panel.querySelector("[data-lumen-control]:not([hidden])") : panel.dataset.lumenPanel !== activeLumenTab;
   }
-  document.getElementById("lumenSearchEmpty").hidden = !query || lumenControls.some(control => !control.hidden);
+  lumenSearchEmpty.hidden = !query || lumenPanels.some(panel => !panel.hidden);
 }
 lumenSearch.addEventListener("input", updateLumenPanels);
-for (const tab of lumenPreviewPanel.querySelectorAll("[name=lumenPanel]")) {
-  tab.addEventListener("change", () => {
+for (const tab of lumenTabs) {
+  tab.addEventListener("click", () => {
+    activeLumenTab = tab.dataset.lumenTab;
+    for (const button of lumenTabs) button.setAttribute("aria-pressed", String(button === tab));
     lumenSearch.value = "";
     updateLumenPanels();
   });

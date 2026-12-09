@@ -55,7 +55,7 @@
   <link rel="dns-prefetch" href="https://cdn.discordapp.com">
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="index.css?v=lumen-tabs-2">
   <link rel="stylesheet" href="perso-language.css">
   <link rel="stylesheet" href="personal-refinements.css">
   <style>@media(max-width:768px){.lang-bar{top:auto;bottom:70px;right:12px;}}</style>
@@ -639,16 +639,16 @@
             <p id="lumenSearchEmpty" role="status" hidden data-en="No matching controls." data-fr="Aucun réglage trouvé.">No matching controls.</p>
             <div class="lumen-window-body">
               <div class="lumen-tabs" role="group" aria-label="Lumen">
-                <label><input type="radio" name="lumenPanel" value="Combat" checked><span>Combat</span></label>
-                <label><input type="radio" name="lumenPanel" value="Game"><span>Game</span></label>
-                <label><input type="radio" name="lumenPanel" value="Visuals"><span>Visuals</span></label>
-                <label><input type="radio" name="lumenPanel" value="Auto"><span>Auto</span></label>
-                <label><input type="radio" name="lumenPanel" value="Exploit"><span>Exploit</span></label>
-                <label><input type="radio" name="lumenPanel" value="AutoBuilder"><span>AutoBuilder</span></label>
-                <label><input type="radio" name="lumenPanel" value="layout"><span data-en="Layout" data-fr="Disposition">Layout</span></label>
-                <label><input type="radio" name="lumenPanel" value="settings"><span data-en="Settings" data-fr="Réglages">Settings</span></label>
+                <button type="button" data-lumen-tab="Combat" aria-pressed="true" aria-controls="lumen-panel-Combat"><span>Combat</span></button>
+                <button type="button" data-lumen-tab="Game" aria-pressed="false" aria-controls="lumen-panel-Game"><span>Game</span></button>
+                <button type="button" data-lumen-tab="Visuals" aria-pressed="false" aria-controls="lumen-panel-Visuals"><span>Visuals</span></button>
+                <button type="button" data-lumen-tab="Auto" aria-pressed="false" aria-controls="lumen-panel-Auto"><span>Auto</span></button>
+                <button type="button" data-lumen-tab="Exploit" aria-pressed="false" aria-controls="lumen-panel-Exploit"><span>Exploit</span></button>
+                <button type="button" data-lumen-tab="AutoBuilder" aria-pressed="false" aria-controls="lumen-panel-AutoBuilder"><span>AutoBuilder</span></button>
+                <button type="button" data-lumen-tab="layout" aria-pressed="false" aria-controls="lumen-panel-layout"><span data-en="Layout" data-fr="Disposition">Layout</span></button>
+                <button type="button" data-lumen-tab="settings" aria-pressed="false" aria-controls="lumen-panel-settings"><span data-en="Settings" data-fr="Réglages">Settings</span></button>
               </div>
-              <div class="lumen-columns" data-lumen-panel="Combat">
+              <div class="lumen-columns" id="lumen-panel-Combat" data-lumen-panel="Combat">
                 <fieldset>
                   <legend>Combat Targeting</legend>
                   <label data-lumen-control><input type="checkbox"><span>Check Mob Targeting Value</span></label>
@@ -709,7 +709,7 @@
                   <label data-lumen-control><input type="checkbox"><span>Feint Flourish</span></label>
                 </fieldset>
               </div>
-              <div class="lumen-columns" data-lumen-panel="Game" hidden>
+              <div class="lumen-columns" id="lumen-panel-Game" data-lumen-panel="Game" hidden>
                 <fieldset>
                   <legend>Local Character</legend>
                   <label data-lumen-control><input type="checkbox"><span>Speedhack</span></label>
@@ -775,7 +775,7 @@
                   <label data-lumen-control><input type="checkbox"><span>Hide Death Information</span></label>
                 </fieldset>
               </div>
-              <div class="lumen-columns" data-lumen-panel="Visuals" hidden>
+              <div class="lumen-columns" id="lumen-panel-Visuals" data-lumen-panel="Visuals" hidden>
                 <fieldset>
                   <legend>ESP Optimizations</legend>
                   <label data-lumen-control><input type="checkbox"><span>ESP Limit Updates</span></label>
@@ -836,7 +836,7 @@
                   <label data-lumen-control><input type="checkbox"><span>Bell Key ESP</span></label>
                 </fieldset>
               </div>
-              <div class="lumen-columns" data-lumen-panel="Auto" hidden>
+              <div class="lumen-columns" id="lumen-panel-Auto" data-lumen-panel="Auto" hidden>
                 <fieldset>
                   <legend>Attribute</legend>
                   <label data-lumen-control><input type="checkbox"><span>Auto Charisma Farm</span></label>
@@ -860,7 +860,7 @@
                   <label data-lumen-control><input type="checkbox"><span>Farm Selected Wish</span></label>
                 </fieldset>
               </div>
-              <div class="lumen-columns" data-lumen-panel="Exploit" hidden>
+              <div class="lumen-columns" id="lumen-panel-Exploit" data-lumen-panel="Exploit" hidden>
                 <fieldset>
                   <legend>Mob Exploits</legend>
                   <label data-lumen-control><input type="checkbox"><span>Void Mobs</span></label>
@@ -873,10 +873,10 @@
                   <label data-lumen-control><input type="checkbox"><span>Show Highlight</span></label>
                 </fieldset>
               </div>
-              <div class="lumen-columns" data-lumen-panel="AutoBuilder" hidden>
+              <div class="lumen-columns" id="lumen-panel-AutoBuilder" data-lumen-panel="AutoBuilder" hidden>
                 <fieldset><legend>Build Controls</legend><label data-lumen-control>Preset Name <input type="text" placeholder="My Build"></label><label data-lumen-control>Sample attribute <input type="range" min="0" max="100" value="0"></label></fieldset>
               </div>
-              <div class="lumen-columns lumen-layout" data-lumen-panel="layout" hidden>
+              <div class="lumen-columns lumen-layout" id="lumen-panel-layout" data-lumen-panel="layout" hidden>
                 <fieldset>
                   <legend data-en="Display" data-fr="Affichage">Display</legend>
                   <label data-lumen-control><input type="checkbox" class="lumen-show-caption" checked><span data-en="Show caption" data-fr="Afficher la légende">Show caption</span></label>
@@ -890,7 +890,7 @@
                   <div class="lumen-preview-sample"><span data-en="Sample panel" data-fr="Panneau d’exemple">Sample panel</span></div>
                 </fieldset>
               </div>
-              <div class="lumen-columns lumen-settings" data-lumen-panel="settings" hidden>
+              <div class="lumen-columns lumen-settings" id="lumen-panel-settings" data-lumen-panel="settings" hidden>
                 <fieldset>
                   <legend>Cheat Settings</legend>
                   <label data-lumen-control><input type="checkbox"><span>WalkSpeed Indicator</span></label>
@@ -1013,7 +1013,7 @@
 .gb-name-input:focus{outline:none;border-color:rgba(250,166,26,.6)}
 .gb-discord-mini{font-size:13px;opacity:.85;display:inline-flex;align-items:center;gap:6px}
 </style>
-<script src="index.js"></script>
+<script src="index.js?v=lumen-tabs-2"></script>
 <script src="editor.js"></script>
 <script>lucide.createIcons();</script>
 

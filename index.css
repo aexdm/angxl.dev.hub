@@ -1690,16 +1690,16 @@ input:focus-visible, [role="button"]:focus-visible, [tabindex]:focus-visible {
 }
 .lumen-window-title { padding: 0 2px 4px; color: #719fff; font-weight: 700; }
 .lumen-window-body { padding: 6px; background: var(--lumen-inset); border: 1px solid var(--lumen-line); }
-.lumen-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-.lumen-tabs label { position: relative; }
-.lumen-tabs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.lumen-tabs span { display: block; padding: 2px 8px; border: 1px solid var(--lumen-line); background: var(--lumen-frame); }
-.lumen-tabs input:checked + span { border-bottom-color: var(--lumen-accent); }
-.lumen-tabs input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 2px; }
-.lumen-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 8px; min-height: 100px; }
-.lumen-columns fieldset { min-width: 0; margin: 0; padding: 6px 8px; border: 1px solid var(--lumen-line); border-top-color: var(--lumen-accent); }
-.lumen-columns legend { padding-inline: 5px; }
-.lumen-columns label { display: flex; align-items: center; gap: 6px; }
+.lumen-tabs { display: flex; flex-wrap: wrap; gap: 5px; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--lumen-line); }
+.lumen-tabs button { padding: 5px 9px; border: 1px solid var(--lumen-line); border-radius: 4px; background: var(--lumen-frame); color: inherit; font: inherit; cursor: pointer; }
+.lumen-tabs button:hover, .lumen-tabs button[aria-pressed="true"] { border-color: var(--lumen-accent); }
+.lumen-tabs button[aria-pressed="true"] { box-shadow: inset 0 -2px var(--lumen-accent); font-weight: 700; }
+.lumen-tabs button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.lumen-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 10px; align-items: start; max-height: min(45vh, 360px); overflow: auto; padding: 2px 6px 6px 2px; }
+.lumen-columns fieldset { min-width: 0; margin: 0; padding: 7px 9px; border: 1px solid var(--lumen-line); border-radius: 4px; background: var(--lumen-frame); }
+.lumen-columns legend { padding-inline: 5px; font-weight: 700; }
+.lumen-columns label { display: flex; align-items: center; gap: 7px; padding-block: 3px; overflow-wrap: anywhere; }
+.lumen-columns input[type="checkbox"] { flex: 0 0 auto; }
 .lumen-columns input { accent-color: var(--lumen-accent); }
 .lumen-columns select { font: inherit; max-width: 100%; }
 .lumen-preview-sample { min-height: 42px; padding: 8px; border: 1px solid var(--lumen-accent); background: var(--lumen-frame); }
