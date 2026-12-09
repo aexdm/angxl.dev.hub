@@ -631,18 +631,37 @@
         <section id="lumenPreview" class="lumen-preview" hidden aria-labelledby="lumenPreviewTitle">
           <h3 id="lumenPreviewTitle" data-en="Lumen interface demo" data-fr="Démo de l’interface Lumen">Lumen interface demo</h3>
           <div class="lumen-preview-panel" data-theme="dark">
-            <label>
-              <span data-en="Theme" data-fr="Thème">Theme</span>
-              <select id="lumenPreviewTheme">
-                <option value="dark" data-en="Dark" data-fr="Sombre">Dark</option>
-                <option value="light" data-en="Light" data-fr="Clair">Light</option>
-              </select>
-            </label>
-            <label>
-              <span data-en="Accent color" data-fr="Couleur d’accent">Accent color</span>
-              <input id="lumenPreviewAccent" type="color" value="#ac80f5">
-            </label>
-            <p class="lumen-preview-sample" data-en="Appearance preview" data-fr="Aperçu de l’apparence">Appearance preview</p>
+            <div class="lumen-window-title">Lumen</div>
+            <div class="lumen-window-body">
+              <div class="lumen-tabs" role="group" aria-label="Lumen">
+                <label><input type="radio" name="lumenPanel" value="layout" checked><span data-en="Layout" data-fr="Disposition">Layout</span></label>
+                <label><input type="radio" name="lumenPanel" value="settings"><span data-en="Settings" data-fr="Réglages">Settings</span></label>
+              </div>
+              <div class="lumen-columns lumen-layout">
+                <fieldset>
+                  <legend data-en="Display" data-fr="Affichage">Display</legend>
+                  <label><input type="checkbox" class="lumen-show-caption" checked><span data-en="Show caption" data-fr="Afficher la légende">Show caption</span></label>
+                  <label><input type="checkbox" class="lumen-show-outline" checked><span data-en="Show outline" data-fr="Afficher le contour">Show outline</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend data-en="Preview" data-fr="Aperçu">Preview</legend>
+                  <div class="lumen-preview-sample"><span data-en="Sample panel" data-fr="Panneau d’exemple">Sample panel</span></div>
+                </fieldset>
+              </div>
+              <div class="lumen-columns lumen-settings">
+                <fieldset>
+                  <legend data-en="Theme" data-fr="Thème">Theme</legend>
+                  <select id="lumenPreviewTheme" aria-label="Theme / Thème">
+                    <option value="dark" data-en="Dark" data-fr="Sombre">Dark</option>
+                    <option value="light" data-en="Light" data-fr="Clair">Light</option>
+                  </select>
+                </fieldset>
+                <fieldset>
+                  <legend data-en="Accent color" data-fr="Couleur d’accent">Accent color</legend>
+                  <input id="lumenPreviewAccent" type="color" value="#0055ff" aria-label="Accent color / Couleur d’accent">
+                </fieldset>
+              </div>
+            </div>
           </div>
           <video id="lumenPreviewVideo" controls playsinline preload="metadata" hidden></video>
         </section>
