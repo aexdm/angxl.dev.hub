@@ -57,7 +57,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="index.css?v=lumen-tabs-2">
   <link rel="stylesheet" href="perso-language.css">
-  <link rel="stylesheet" href="personal-refinements.css">
+  <link rel="stylesheet" href="personal-refinements.css?v=portfolio-polish-1">
   <style>@media(max-width:768px){.lang-bar{top:auto;bottom:70px;right:12px;}}</style>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script async src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
@@ -157,33 +157,34 @@
 
 
     <div id="home" class="tab">
-      <div class="home-eyebrow" data-i18n="home.eyebrow">welcome</div>
+      <div class="home-hero">
+        <div>
+          <div class="home-eyebrow" data-i18n="home.eyebrow">welcome</div>
+          <h1 class="home-title" data-i18n-html="home.title">Hey,<br>I'm <span>Adam.</span></h1>
+          <p class="home-desc" data-i18n-html="home.desc">I make websites and small Luau games.<br>Learning C# at the moment.</p>
 
-
-      <div class="term-window" aria-label="terminal welcome">
-        <div class="term-bar">
-          <span class="term-dot term-dot--r"></span>
-          <span class="term-dot term-dot--y"></span>
-          <span class="term-dot term-dot--g"></span>
-          <span class="term-bar-title">adam@portfolio     zsh     80×24</span>
-        </div>
-        <div class="term-body" id="termBody">
-          <div class="term-line">
-            <span class="term-prompt">adam@portfolio</span><span class="term-path">:~</span><span class="term-sep">$</span>
-            <span id="termCmd"></span><span class="term-cursor" id="termCursor">▍</span>
+          <div class="home-actions">
+            <a href="#" onclick="switchTab('projects'); return false;" class="btn-amber">
+              <i data-lucide="arrow-right"></i> <span data-i18n="home.viewwork">view work</span>
+            </a>
+            <a href="#" onclick="switchTab('about'); return false;" class="btn-ghost" data-i18n="home.aboutme">about me</a>
           </div>
-          <div class="term-out" id="termOut"></div>
         </div>
-      </div>
-
-      <h1 class="home-title" data-i18n-html="home.title">Hey,<br>I'm <span>Adam.</span></h1>
-      <p class="home-desc" data-i18n-html="home.desc">I make websites and small Luau games.<br>Learning C# at the moment.</p>
-
-      <div class="home-actions">
-        <a href="#" onclick="switchTab('projects'); return false;" class="btn-amber">
-          <i data-lucide="arrow-right"></i> <span data-i18n="home.viewwork">view work</span>
-        </a>
-        <a href="#" onclick="switchTab('about'); return false;" class="btn-ghost" data-i18n="home.aboutme">about me</a>
+        <div class="term-window" aria-label="terminal welcome">
+          <div class="term-bar">
+            <span class="term-dot term-dot--r"></span>
+            <span class="term-dot term-dot--y"></span>
+            <span class="term-dot term-dot--g"></span>
+            <span class="term-bar-title">adam@portfolio     zsh     80×24</span>
+          </div>
+          <div class="term-body" id="termBody">
+            <div class="term-line">
+              <span class="term-prompt">adam@portfolio</span><span class="term-path">:~</span><span class="term-sep">$</span>
+              <span id="termCmd"></span><span class="term-cursor" id="termCursor">▍</span>
+            </div>
+            <div class="term-out" id="termOut"></div>
+          </div>
+        </div>
       </div>
 
       <div class="home-counter">
