@@ -37,3 +37,20 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Flatter primary button (no gradient or glow), looser counter row */
+.btn-amber {
+  background: var(--amber);
+  color: var(--bg);
+  border-color: var(--amber);
+  box-shadow: none;
+  font-weight: 600;
+}
+.btn-amber:hover {
+  background: var(--amber);
+  filter: brightness(1.12);
+  box-shadow: none;
+  transform: none;
+}
+.home-counter { gap: 36px; flex-wrap: wrap; }
+.home-title { letter-spacing: -0.03em; }
