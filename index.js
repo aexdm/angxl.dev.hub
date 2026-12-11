@@ -232,7 +232,7 @@ const CLIENT_STUDIO_GITHUB = "https://github.com/aidenhub/evren";
 
 const projectData = {
   "Lumen": { lang: "// personal project", intro: "my main project right now.", description: "a tooling project in Luau.", images: [], roadmap: [] },
-  "small Luau games": { lang: "// luau", intro: "small games and experiments.", description: "small Luau games i work on alongside Lumen.", images: [], roadmap: [] },
+  "small Luau games": { lang: "// luau", intro: "small games and experiments.", description: "small games and experiments i make in Luau.", images: [], roadmap: [] },
   "adam.dev   this site": {
     lang: "// html · css · js · node",
     intro: "The portfolio you're looking at, designed, built, and deployed by me.",
@@ -294,9 +294,11 @@ const projectData = {
 };
 
 function openProjectModal(projectName) {
+  // Temporarily unlisted from the portfolio.
+  if (projectName === "Lumen") return;
   const translations = {
     "Lumen": { lang: "// projet personnel", intro: "mon projet principal en ce moment.", description: "un projet d’outils en Luau." },
-    "small Luau games": { intro: "des petits jeux et expérimentations.", description: "des petits jeux Luau sur lesquels je travaille en parallèle de Lumen." }
+    "small Luau games": { intro: "des petits jeux et expérimentations.", description: "des petits jeux et expérimentations que je réalise en Luau." }
   };
   const data = { ...(projectData[projectName] || {}), ...(document.documentElement.lang === "fr" ? translations[projectName] : {}) };
   const images = data.images || [];
@@ -642,7 +644,7 @@ async function runHomeTerminal() {
     ['location', 'the chair, somewhere'],
     ['uptime',   `<span class="live" id="liveUptime"> </span>`],
     ['projects', `${document.querySelectorAll('.proj[data-project]').length} projects · web + luau + tools`],
-    ['now',      'working on <span class="accent">Lumen</span>'],
+    ['now',      'building <span class="accent">small Luau games</span>'],
     ['status',   document.getElementById('statusText')?.textContent || 'unavailable'],
   ];
   for (const [k, v] of rows) {
