@@ -61,8 +61,8 @@
       images: ['images/showcase-1.png', 'images/showcase-2.png', 'images/showcase-3.png'],
       imageLabel: ['Redacted client portfolio screenshot', 'Capture anonymisée du portfolio client'],
       stack: 'PHP · JavaScript · Cloudinary',
-      href: 'https://github.com/aexdm/client-portfolio',
-      link: ['View on GitHub ↗', 'Voir sur GitHub ↗']
+      href: 'https://evren-studio.pages.dev/',
+      link: ['Visit Evren Studio ↗', 'Voir le site Evren Studio ↗']
     },
     site: {
       title: ['This corner of the internet', 'Mon coin d’internet'],

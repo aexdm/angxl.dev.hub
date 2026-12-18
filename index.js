@@ -284,7 +284,7 @@ const projectData = {
     "images/showcase-2.png",
     "images/showcase-3.png",
   ],
-  action: { label: "View GitHub", href: "https://github.com/aexdm/client-portfolio" },
+  action: { label: "Evren Studio", href: "https://evren-studio.pages.dev/" },
  roadmap: [
   { cat: "Auth", title: "Admin Panel", desc: "Secure PHP login system with session management.", items: ["bcrypt password hashing", "Brute-force lockout after 5 attempts", "Session regeneration + expiry"], status: "done" },
   { cat: "CMS", title: "Content System", desc: "Dynamic JSON-based content with atomic saves.", items: ["Single content.json source of truth", "AJAX-powered live editing", "CSRF protection on all mutations"], status: "done" },
