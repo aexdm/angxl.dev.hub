@@ -453,24 +453,46 @@ document.querySelectorAll(".project-row, .project-card").forEach(row => {
 });
 
 const cycleWords = [
-  "MY BED I LOVE IT", "money", "roblox", "art", "my friends", "code",
-  "my phone", "drawing", "fashion", "chaos", "summer",
-  "Tyler The Creator", "anime", "memes", "food", "sleep",
-  "cats", "the vibe",
+  { fr: "mon lit (beaucoup trop)", en: "my bed (a little too much)" },
+  { fr: "l’argent", en: "money" },
+  { fr: "Roblox", en: "Roblox" },
+  { fr: "l’art", en: "art" },
+  { fr: "mes potes", en: "my friends" },
+  { fr: "coder", en: "coding" },
+  { fr: "mon téléphone", en: "my phone" },
+  { fr: "dessiner", en: "drawing" },
+  { fr: "la mode", en: "fashion" },
+  { fr: "le chaos", en: "chaos" },
+  { fr: "l’été", en: "summer" },
+  { fr: "Tyler, The Creator", en: "Tyler, The Creator" },
+  { fr: "les animés", en: "anime" },
+  { fr: "les mèmes", en: "memes" },
+  { fr: "bien manger", en: "good food" },
+  { fr: "dormir", en: "sleeping" },
+  { fr: "les chats", en: "cats" },
+  { fr: "l’ambiance", en: "the vibe" },
 ];
-let wordIndex = 0;
-setInterval(() => {
-  const el = document.getElementById("aboutWord");
-  if (!el) return;
-  el.style.opacity   = "0";
-  el.style.transform = "translateY(-5px)";
-  setTimeout(() => {
-    el.textContent     = cycleWords[wordIndex];
-    el.style.opacity   = "1";
-    el.style.transform = "translateY(0)";
-    wordIndex = (wordIndex + 1) % cycleWords.length;
-  }, 220);
-}, 1800);
+
+const aboutWord = document.getElementById("aboutWord");
+if (aboutWord) {
+  let wordIndex = 0;
+  function renderWord() {
+    const lang = document.documentElement.lang === "en" ? "en" : "fr";
+    aboutWord.textContent = cycleWords[wordIndex][lang];
+  }
+  renderWord();
+  document.addEventListener("langchange", renderWord);
+  setInterval(() => {
+    aboutWord.style.opacity = "0";
+    aboutWord.style.transform = "translateY(-5px)";
+    setTimeout(() => {
+      wordIndex = (wordIndex + 1) % cycleWords.length;
+      renderWord();
+      aboutWord.style.opacity = "1";
+      aboutWord.style.transform = "translateY(0)";
+    }, 220);
+  }, 1800);
+}
 
 const themes = {
   midnight: {
