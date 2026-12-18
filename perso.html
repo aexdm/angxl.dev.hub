@@ -55,7 +55,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400..900&amp;display=swap">
   <link rel="stylesheet" href="index.css?v=presentation-2">
   <link rel="stylesheet" href="perso-language.css?v=presentation-1">
-  <link rel="stylesheet" href="personal-refinements.css?v=presentation-1">
+  <link rel="stylesheet" href="personal-refinements.css?v=evren-1">
   <style>@media(max-width:768px){.lang-bar{top:auto;bottom:70px;right:12px;}}</style>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script async src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
@@ -331,11 +331,29 @@
       </div>
 
       <div class="projects-grid projects-grid--v2">
-        <article class="proj proj--featured" data-project="adam.dev   this site" data-status="live">
+        <article class="proj proj--featured" data-project="Evren Studio" data-status="live">
+          <div class="proj-cover">
+            <img src="images/evren-gallery.png" alt="Films d’Evren Studio" loading="lazy">
+            <div class="proj-cover-grad"></div>
+            <a href="https://evren-studio.pages.dev/" class="proj-ext" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Evren Studio">
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta"><span class="proj-eyebrow">// web · client · CMS</span></div>
+            <h3 class="proj-title">Evren Studio</h3>
+            <p class="proj-desc" data-en="A filmmaker’s portfolio with a custom CMS for publishing films without writing code." data-fr="Un portfolio et un CMS sur mesure pour qu’Evren puisse publier ses films sans toucher au code.">Un portfolio et un CMS sur mesure pour qu’Evren puisse publier ses films sans toucher au code.</p>
+            <div class="proj-cta">
+              <span data-i18n="proj.open">Voir le projet</span>
+              <i data-lucide="arrow-right"></i>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj" data-project="adam.dev   this site" data-status="live">
           <div class="proj-cover">
             <img src="images/showcase-perso1.png" alt="Earlier version of the personal portfolio" loading="lazy">
             <div class="proj-cover-grad"></div>
-            <span class="proj-featured-badge"><i data-lucide="star"></i> featured</span>
             <a href="https://github.com/aexdm/angxl.dev.hub" class="proj-ext" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="open GitHub">
               <i data-lucide="arrow-up-right"></i>
             </a>
@@ -388,28 +406,7 @@
           </div>
         </article>
 
-        <article class="proj" data-project="showcase" data-status="live">
-  <div class="proj-cover">
-    <img src="images/showcase-1.png" alt="Showcase app preview" loading="lazy">
-    <div class="proj-cover-grad"></div>
-    <a href="https://evren-studio.pages.dev/" class="proj-ext" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Evren Studio">
-      <i data-lucide="arrow-up-right"></i>
-    </a>
-  </div>
-  <div class="proj-body">
-    <div class="proj-meta">
-      <span class="proj-eyebrow">// web · personal</span>
-      <span class="proj-dot">·</span>
-      <span class="proj-eyebrow">php</span>
-    </div>
-    <h3 class="proj-title">Client Portfolio</h3>
-    <p class="proj-desc" data-en="A portfolio for a client, with a PHP CMS so they can edit their own projects, images and videos." data-fr="Un portfolio pour un client, avec un CMS en PHP pour qu’il modifie lui-même ses projets, images et vidéos.">A portfolio for a client, with a PHP CMS so they can edit their own projects, images and videos.</p>
-    <div class="proj-cta">
-      <span data-i18n="proj.open">open project</span>
-      <i data-lucide="arrow-right"></i>
-    </div>
-  </div>
-</article>
+
 
 <article class="proj" data-project="small Luau games" data-status="wip"><div class="proj-body"><h3 class="proj-title">small Luau games</h3><p class="proj-desc" data-en="small games and experiments in Luau." data-fr="des petits jeux et expérimentations en Luau.">small games and experiments in Luau.</p><div class="proj-cta"><span data-i18n="proj.open">open project</span><i data-lucide="arrow-right"></i></div></div></article>
 
@@ -601,6 +598,7 @@
         <img id="pModalImgMain" src="" alt="">
         <div class="pmodal-gallery-overlay"></div>
       </div>
+      <div id="projectViews" hidden></div>
       <div class="pmodal-gallery-thumbs" id="pModalThumbs">
         <img class="pmodal-thumb active" data-idx="0" src="" alt="">
         <img class="pmodal-thumb" data-idx="1" src="" alt="">
@@ -1005,7 +1003,7 @@
 .gb-name-input:focus{outline:none;border-color:rgba(250,166,26,.6)}
 .gb-discord-mini{font-size:13px;opacity:.85;display:inline-flex;align-items:center;gap:6px}
 </style>
-<script src="index.js?v=presentation-1"></script>
+<script src="index.js?v=evren-1"></script>
 <script src="editor.js"></script>
 <script>lucide.createIcons();</script>
 

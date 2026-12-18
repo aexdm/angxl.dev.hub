@@ -78,3 +78,16 @@
 #aboutSentence2 { margin-top: 12px; }
 .cycling-row { font-size: 15px; }
 .proj-desc { font: 400 14px/1.6 var(--sans); color: var(--text); }
+
+#pModalThumbs[hidden] { display: none; }
+#projectViews:not([hidden]) { display: flex; gap: 8px; padding: 12px; background: var(--bg2); }
+#projectViews button { flex: 1; }
+#projectViews button[aria-pressed="true"] { color: var(--bg); background: var(--amber); }
+.pmodal-gallery-col:has(#projectViews:not([hidden])) .pmodal-gallery-overlay { display: none; }
+
+#projectViews button { font-size: 14px; min-height: 36px; }
+@media (max-width: 768px) {
+  .pmodal-shell:has(#projectViews:not([hidden])) { display: block; overflow-y: auto; }
+  .pmodal-gallery-col:has(#projectViews:not([hidden])) { display: flex; }
+  .pmodal-gallery-col:has(#projectViews:not([hidden])) .pmodal-gallery-main { flex: none; aspect-ratio: 8/5; }
+}

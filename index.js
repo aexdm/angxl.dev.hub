@@ -275,28 +275,26 @@ const projectData = {
     action: { label: "Play on Roblox", href: "https://www.roblox.com/games/132429881613824/ABYSS-WORLD-HOTU" },
     roadmap: [],
   },
-  "showcase": {
-  lang: "// php · css · js",
-  intro: "An anonymous portfolio website for one of my client to showcase their work and passion.",
-  description: "Built a complete portfolio site with a custom CMS from scratch in PHP. Includes a secure authenticated admin panel with brute-force lockout, atomic JSON content saving, project gallery with image and video support, Cloudinary integration for cloud media hosting, and full theme customisation   all without touching a line of code on the client side.",
-  images: [
-    "images/showcase-1.png",
-    "images/showcase-2.png",
-    "images/showcase-3.png",
-  ],
-  action: { label: "Evren Studio", href: "https://evren-studio.pages.dev/" },
- roadmap: [
-  { cat: "Auth", title: "Admin Panel", desc: "Secure PHP login system with session management.", items: ["bcrypt password hashing", "Brute-force lockout after 5 attempts", "Session regeneration + expiry"], status: "done" },
-  { cat: "CMS", title: "Content System", desc: "Dynamic JSON-based content with atomic saves.", items: ["Single content.json source of truth", "AJAX-powered live editing", "CSRF protection on all mutations"], status: "done" },
-  { cat: "Media", title: "Cloudinary", desc: "Cloud media upload with auto-optimisation.", items: ["Image + video upload via signed API", "Auto quality transforms", "100MB upload limit with MIME validation"], status: "done" },
-],
-},
+  "Evren Studio": {
+    lang: "// web · CMS · Cloudflare",
+    intro: "I built a portfolio for Evren to showcase his films.",
+    description: "I built a custom CMS so Evren can update each film’s title, poster and videos without editing code. Compare the UMAMI card in the gallery with its fields in the CMS.",
+    images: ["images/evren-gallery.png", "images/evren-cms.png", "images/evren-home.png"],
+    views: ["Films", "CMS", "Home"],
+    action: { label: "Visit Evren Studio", href: "https://evren-studio.pages.dev/" },
+  },
 };
 
 function openProjectModal(projectName) {
   // Temporarily unlisted from the portfolio.
   if (projectName === "Lumen") return;
   const translations = {
+    "Evren Studio": {
+      intro: "J’ai créé le portfolio d’Evren pour présenter ses films.",
+      description: "Avec le CMS que j’ai développé, Evren peut modifier les titres, les affiches et les vidéos sans toucher au code. La fiche du film UMAMI reprend les informations saisies dans le CMS.",
+      views: ["Films", "CMS", "Accueil"],
+      action: { ...projectData[projectName].action, label: "Voir le site" },
+    },
     "Lumen": { lang: "// projet personnel", intro: "mon projet principal en ce moment.", description: "un projet d’outils en Luau." },
     "small Luau games": { intro: "des petits jeux et expérimentations.", description: "des petits jeux et expérimentations que je réalise en Luau." }
   };
@@ -317,6 +315,30 @@ function openProjectModal(projectName) {
   const mainImg = document.getElementById("pModalImgMain");
   document.getElementById("pModalAction").style.display = data.action?.href && data.action.href !== "#" ? "" : "none";
   if (images.length) mainImg.src = images[0]; else mainImg.removeAttribute("src");
+  const views = document.getElementById("projectViews");
+  const thumbs = document.getElementById("pModalThumbs");
+  views.replaceChildren();
+  views.hidden = !data.views;
+  thumbs.hidden = !!data.views;
+  mainImg.alt = projectName;
+  if (data.views) {
+    const selectView = i => {
+      mainImg.src = images[i];
+      mainImg.alt = projectName + " · " + data.views[i];
+      Array.from(views.children).forEach((button, idx) => {
+        button.setAttribute("aria-pressed", String(idx === i));
+      });
+    };
+    data.views.forEach((label, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "pmodal-tab-btn";
+      button.textContent = label;
+      button.onclick = () => selectView(i);
+      views.append(button);
+    });
+    selectView(0);
+  }
   document.querySelectorAll(".pmodal-thumb").forEach((thumb, i) => {
     if (images[i] || images[0]) thumb.src = images[i] || images[0];
     else thumb.removeAttribute("src");
