@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>adam.dev</title>
 
-  <meta name="description" content="Adam, developer from Nantes. Lua/Luau, JavaScript, PHP and web projects, plus a live Discord status.">
+  <meta name="description" content="Adam, développeur à Nantes. Projets web, Lua et Luau.">
   <meta name="author" content="Adam">
   <meta name="keywords" content="Adam, adam.dev, developer, portfolio, full-stack, Lua, Python, JavaScript, web developer, Roblox">
   <meta name="robots" content="index, follow">
@@ -17,12 +17,12 @@
   <meta property="og:site_name" content="adam.dev">
   <meta property="og:url" content="https://angxl.pages.dev/">
   <meta property="og:title" content="adam.dev   developer portfolio">
-  <meta property="og:description" content="Developer from Nantes. Lua/Luau, JavaScript, PHP and web projects.">
+  <meta property="og:description" content="Adam, développeur à Nantes. Projets web, Lua et Luau.">
   <meta property="og:locale" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="adam.dev   developer portfolio">
-  <meta name="twitter:description" content="Developer from Nantes. Lua/Luau, JavaScript, PHP and web projects.">
+  <meta name="twitter:description" content="Adam, développeur à Nantes. Projets web, Lua et Luau.">
 
   <script type="application/ld+json">
   {
@@ -62,9 +62,9 @@
 </head>
 <body>
 
-<a href="#main" class="skip-link">Skip to content</a>
+<a href="#main" class="skip-link" data-en="Skip to content" data-fr="Aller au contenu">Aller au contenu</a>
 
-<div class="lang-bar" role="group" aria-label="Language / Langue">
+<div class="lang-bar" role="group" data-i18n-attr="aria-label:ui.67" aria-label="Langue">
   <button type="button" class="lang-flag" data-lang="en" onclick="setLang('en')" aria-pressed="false" aria-label="English">EN</button>
   <button type="button" class="lang-flag" data-lang="fr" onclick="setLang('fr')" aria-pressed="true" aria-label="Français">FR</button>
 </div>
@@ -74,11 +74,11 @@
     <img id="mobileAvatar" class="mobile-avatar" src="" alt="">
     <div>
       <div class="mobile-header-logo">adam.dev</div>
-      <div class="mobile-header-sub">// 18 y/o dev</div>
+      <div class="mobile-header-sub" data-en="// 18 y/o dev" data-fr="// développeur de 18 ans">// développeur de 18 ans</div>
     </div>
   </div>
   <div style="display:flex;align-items:center;gap:4px;">
-    <a class="mobile-settings-btn" href="pro.html" id="persoToProM" aria-label="recruiters space" style="color:var(--amber);">
+    <a class="mobile-settings-btn" href="pro.html" id="persoToProM" data-i18n-attr="aria-label:ui.81" aria-label="Espace recruteurs" style="color:var(--amber);">
       <i data-lucide="briefcase"></i>
     </a>
     <button class="mobile-settings-btn" onclick="openSettings()">
@@ -87,27 +87,27 @@
   </div>
 </header>
 
-<nav class="mobile-nav" aria-label="Mobile navigation">
+<nav class="mobile-nav" data-i18n-attr="aria-label:ui.90" aria-label="Navigation mobile">
   <div class="mobile-nav-inner">
     <button class="mobile-nav-btn" id="mnav-home" onclick="switchTab('home')">
       <i data-lucide="sparkles"></i>
-      <span data-i18n="nav.home">home</span>
+      <span data-i18n="nav.home">accueil</span>
     </button>
     <button class="mobile-nav-btn active" id="mnav-about" onclick="switchTab('about')">
       <i data-lucide="user-circle"></i>
-      <span data-i18n="nav.about">about</span>
+      <span data-i18n="nav.about">à propos</span>
     </button>
     <button class="mobile-nav-btn" id="mnav-projects" onclick="switchTab('projects')">
       <i data-lucide="layers"></i>
-      <span data-i18n="nav.projects">projects</span>
+      <span data-i18n="nav.projects">projets</span>
     </button>
     <button class="mobile-nav-btn" id="mnav-now" onclick="switchTab('now')">
       <i data-lucide="radio"></i>
-      <span data-i18n="nav.now">now</span>
+      <span data-i18n="nav.now">actu</span>
     </button>
     <button class="mobile-nav-btn" id="mnav-uses" onclick="switchTab('uses')">
       <i data-lucide="cpu"></i>
-      <span data-i18n="nav.uses">uses</span>
+      <span data-i18n="nav.uses">matériel</span>
     </button>
   </div>
 </nav>
@@ -118,34 +118,34 @@
   <aside class="sidebar">
     <div class="logo">
       <div class="logo-name">adam.dev</div>
-      <div class="logo-sub">// 18 y/o dev</div>
+      <div class="logo-sub" data-en="// 18 y/o dev" data-fr="// développeur de 18 ans">// développeur de 18 ans</div>
     </div>
 
-    <nav class="nav-items" aria-label="Primary navigation">
+    <nav class="nav-items" data-i18n-attr="aria-label:ui.124" aria-label="Navigation principale">
       <button onclick="switchTab('home')" class="nav-link" id="nav-home">
-        <i data-lucide="sparkles"></i> <span data-i18n="nav.home">home</span>
+        <i data-lucide="sparkles"></i> <span data-i18n="nav.home">accueil</span>
       </button>
       <button onclick="switchTab('about')" class="nav-link active" id="nav-about">
-        <i data-lucide="user-circle"></i> <span data-i18n="nav.about">about</span>
+        <i data-lucide="user-circle"></i> <span data-i18n="nav.about">à propos</span>
       </button>
       <button onclick="switchTab('projects')" class="nav-link" id="nav-projects">
-        <i data-lucide="layers"></i> <span data-i18n="nav.projects">projects</span>
+        <i data-lucide="layers"></i> <span data-i18n="nav.projects">projets</span>
       </button>
       <button onclick="switchTab('now')" class="nav-link" id="nav-now">
-        <i data-lucide="radio"></i> <span data-i18n="nav.now">now</span>
+        <i data-lucide="radio"></i> <span data-i18n="nav.now">actu</span>
       </button>
       <button onclick="switchTab('uses')" class="nav-link" id="nav-uses">
-        <i data-lucide="cpu"></i> <span data-i18n="nav.uses">uses</span>
+        <i data-lucide="cpu"></i> <span data-i18n="nav.uses">matériel</span>
       </button>
     </nav>
 
 
     <div class="sidebar-bottom">
       <a class="settings-btn" href="pro.html" id="persoToPro" style="text-decoration:none;color:var(--amber);margin-bottom:8px;">
-        <i data-lucide="briefcase"></i> <span data-i18n="nav.recruiters">recruiters space</span>
+        <i data-lucide="briefcase"></i> <span data-i18n="nav.recruiters">espace recruteurs</span>
       </a>
       <button class="settings-btn" onclick="openSettings()">
-        <i data-lucide="settings-2"></i> <span data-i18n="nav.settings">settings</span>
+        <i data-lucide="settings-2"></i> <span data-i18n="nav.settings">réglages</span>
       </button>
     </div>
   </aside>
@@ -157,18 +157,18 @@
     <div id="home" class="tab">
       <div class="home-hero">
         <div>
-          <div class="home-eyebrow" data-i18n="home.eyebrow">welcome</div>
-          <h1 class="home-title" data-i18n-html="home.title">Hey,<br>I'm <span>Adam.</span></h1>
-          <p class="home-desc" data-i18n-html="home.desc">I make websites and small Luau games.<br>Learning C# at the moment.</p>
+          <div class="home-eyebrow" data-i18n="home.eyebrow">bienvenue</div>
+          <h1 class="home-title" data-i18n-html="home.title">Salut,<br>moi, c’est <span>Adam.</span></h1>
+          <p class="home-desc" data-i18n-html="home.desc">Je fais des sites web et de petits jeux Luau.<br>J'apprends le C# en ce moment.</p>
 
           <div class="home-actions">
             <a href="#" onclick="switchTab('projects'); return false;" class="btn-amber">
-              <i data-lucide="arrow-right"></i> <span data-i18n="home.viewwork">view work</span>
+              <i data-lucide="arrow-right"></i> <span data-i18n="home.viewwork">voir mes projets</span>
             </a>
-            <a href="#" onclick="switchTab('about'); return false;" class="btn-ghost" data-i18n="home.aboutme">about me</a>
+            <a href="#" onclick="switchTab('about'); return false;" class="btn-ghost" data-i18n="home.aboutme">à propos de moi</a>
           </div>
         </div>
-        <div class="term-window" aria-label="terminal welcome">
+        <div class="term-window" data-i18n-attr="aria-label:ui.171" aria-label="Terminal d’accueil">
           <div class="term-bar">
             <span class="term-dot term-dot--r"></span>
             <span class="term-dot term-dot--y"></span>
@@ -188,27 +188,27 @@
       <div class="home-counter">
         <div class="counter-item">
           <div class="counter-num" id="ctrProjects">3+</div>
-          <div class="counter-label" data-i18n="home.c.projects">// projects</div>
+          <div class="counter-label" data-i18n="home.c.projects">// projets</div>
         </div>
         <div class="counter-item">
           <div class="counter-num" id="ctrUptime"> </div>
-          <div class="counter-label" data-i18n="home.c.days">// days alive</div>
+          <div class="counter-label" data-i18n="home.c.days">jours vécus</div>
         </div>
         <div class="counter-item">
-          <div class="counter-num" id="ctrAge" title="precise age">18</div>
-          <div class="counter-label" data-i18n="home.c.age">// age (live)</div>
+          <div class="counter-num" id="ctrAge" data-i18n-attr="title:ui.198" title="Âge précis">18</div>
+          <div class="counter-label" data-i18n="home.c.age">âge en direct</div>
         </div>
         <div class="counter-item">
           <div class="counter-num" id="ctrVisitors"> </div>
-          <div class="counter-label" data-i18n="home.c.visitors">// visitors</div>
+          <div class="counter-label" data-i18n="home.c.visitors">visiteurs</div>
         </div>
       </div>
 
 
-      <div class="git-log" aria-label="recent commits">
+      <div class="git-log" data-i18n-attr="aria-label:ui.208" aria-label="Derniers commits">
         <div class="git-log-head">
           <i data-lucide="git-commit"></i>
-          <span data-i18n="home.commits">recent commits</span>
+          <span data-i18n="home.commits">commits récents</span>
           <span class="git-log-branch">main</span>
         </div>
         <div class="git-log-body" id="gitLogBody"></div>
@@ -217,8 +217,8 @@
 
 
     <div id="about" class="tab active">
-      <div class="section-tag" data-i18n="about.tag">// about</div>
-      <h2 class="section-title" data-i18n="about.title">Who am I?</h2>
+      <div class="section-tag" data-i18n="about.tag">// à propos</div>
+      <h2 class="section-title" data-i18n="about.title">Un peu sur moi</h2>
 
       <canvas id="starCanvas" class="star-canvas"></canvas>
 
@@ -238,7 +238,7 @@
             </div>
             <div class="profile-meta">
               <div class="profile-name-row">
-                <div id="username">Loading...</div>
+                <div id="username"><span data-en="Loading…" data-fr="Chargement…">Chargement…</span></div>
                 <span class="guild-tag-wrap" id="guildTagWrap" style="display:none;">
                   <img id="guildIcon" class="guild-icon" src="" alt="" style="display:none;">
                   <span class="guild-tag" id="guildTag"></span>
@@ -247,9 +247,9 @@
               <div class="profile-badges">
                 <span class="status-pill" id="statusPill">
                   <span class="status-dot" id="statusDot"></span>
-                  <span id="statusText">offline</span>
+                  <span id="statusText">hors ligne</span>
                 </span>
-                <span class="badge" data-i18n="about.badge">18 y/o dev</span>
+                <span class="badge" data-i18n="about.badge">développeur de 18 ans</span>
               </div>
             </div>
           </div>
@@ -266,7 +266,7 @@
               <span class="activity-badge"></span>
             </div>
             <div class="activity-info">
-              <div class="activity-label">now playing</div>
+              <div class="activity-label" data-en="now playing" data-fr="activité en cours">activité en cours</div>
               <div id="activityName"></div>
               <div id="activityState"></div>
             </div>
@@ -288,7 +288,7 @@
 
 
         <div class="social-card">
-          <div class="card-label" data-i18n="about.findme">find me</div>
+          <div class="card-label" data-i18n="about.findme">me trouver</div>
           <div class="social-list">
 
             <a class="social-item social-item--discord" href="https://discord.com/users/853310319002517524" target="_blank" rel="noopener">
@@ -321,19 +321,19 @@
 
 
     <div id="projects" class="tab">
-      <div class="section-tag" data-i18n="proj.tag">// projects</div>
-      <h2 class="section-title" data-i18n="proj.title">What I've built</h2>
+      <div class="section-tag" data-i18n="proj.tag">// projets</div>
+      <h2 class="section-title" data-i18n="proj.title">Ce que j'ai fait</h2>
 
       <div class="proj-filters" id="projFilters">
-        <button class="proj-filter active" data-filter="all"><span data-i18n="proj.f.all">all</span><span class="proj-filter-count" data-count="all"></span></button>
-        <button class="proj-filter" data-filter="live"><span data-i18n="proj.f.live">live</span><span class="proj-filter-count" data-count="live"></span></button>
-        <button class="proj-filter" data-filter="wip"><span data-i18n="proj.f.wip">wip</span><span class="proj-filter-count" data-count="wip"></span></button>
+        <button class="proj-filter active" data-filter="all"><span data-i18n="proj.f.all">tous</span><span class="proj-filter-count" data-count="all"></span></button>
+        <button class="proj-filter" data-filter="live"><span data-i18n="proj.f.live">en ligne</span><span class="proj-filter-count" data-count="live"></span></button>
+        <button class="proj-filter" data-filter="wip"><span data-i18n="proj.f.wip">en cours</span><span class="proj-filter-count" data-count="wip"></span></button>
       </div>
 
       <div class="projects-grid projects-grid--v2">
         <article class="proj proj--featured" data-project="Evren Studio" data-status="live">
           <div class="proj-cover">
-            <img src="images/evren-gallery.png" alt="Films d’Evren Studio" loading="lazy">
+            <img src="images/evren-gallery.png" data-i18n-attr="alt:ui.336" alt="Films d’Evren Studio" loading="lazy">
             <div class="proj-cover-grad"></div>
             <a href="https://evren-studio.pages.dev/" class="proj-ext" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Evren Studio">
               <i data-lucide="arrow-up-right"></i>
@@ -344,7 +344,7 @@
             <h3 class="proj-title">Evren Studio</h3>
             <p class="proj-desc" data-en="A filmmaker’s portfolio with a custom CMS for publishing films without writing code." data-fr="Un portfolio et un CMS sur mesure pour qu’Evren puisse publier ses films sans toucher au code.">Un portfolio et un CMS sur mesure pour qu’Evren puisse publier ses films sans toucher au code.</p>
             <div class="proj-cta">
-              <span data-i18n="proj.open">Voir le projet</span>
+              <span data-i18n="proj.open">ouvrir le projet</span>
               <i data-lucide="arrow-right"></i>
             </div>
           </div>
@@ -352,9 +352,9 @@
 
         <article class="proj" data-project="adam.dev   this site" data-status="live">
           <div class="proj-cover">
-            <img src="images/showcase-perso1.png" alt="Earlier version of the personal portfolio" loading="lazy">
+            <img src="images/showcase-perso1.png" data-i18n-attr="alt:ui.355" alt="Ancienne version du portfolio personnel" loading="lazy">
             <div class="proj-cover-grad"></div>
-            <a href="https://github.com/aexdm/angxl.dev.hub" class="proj-ext" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="open GitHub">
+            <a href="https://github.com/aexdm/angxl.dev.hub" class="proj-ext" target="_blank" rel="noopener" onclick="event.stopPropagation()" data-i18n-attr="aria-label:ui.357" aria-label="Ouvrir GitHub">
               <i data-lucide="arrow-up-right"></i>
             </a>
           </div>
@@ -362,10 +362,10 @@
             <div class="proj-meta">
               <span class="proj-eyebrow">// web</span>
               <span class="proj-dot">·</span>
-              <span class="proj-eyebrow">full-stack</span>
+              <span class="proj-eyebrow" data-en="full-stack" data-fr="interface et serveur">interface et serveur</span>
             </div>
-            <h3 class="proj-title">adam.dev   this site</h3>
-            <p class="proj-desc" data-en="This site. Plain HTML, CSS and JS on Cloudflare Pages, with a Discord status widget and a guestbook." data-fr="Ce site. HTML, CSS et JS à la main sur Cloudflare Pages, avec un widget de statut Discord et un livre d’or.">This site. Plain HTML, CSS and JS on Cloudflare Pages, with a Discord status widget and a guestbook.</p>
+            <h3 class="proj-title" data-en="adam.dev   this site" data-fr="adam.dev · ce site">adam.dev · ce site</h3>
+            <p class="proj-desc" data-en="This site. Plain HTML, CSS and JS on Cloudflare Pages, with a Discord status widget and a guestbook." data-fr="Ce site. HTML, CSS et JS à la main sur Cloudflare Pages, avec un widget de statut Discord et un livre d’or.">Ce site. HTML, CSS et JS à la main sur Cloudflare Pages, avec un widget de statut Discord et un livre d’or.</p>
             <div class="proj-tags">
               <span class="proj-chip">HTML/CSS/JS</span>
               <span class="proj-chip">Cloudflare Pages</span>
@@ -373,7 +373,7 @@
               <span class="proj-chip">JavaScript</span>
             </div>
             <div class="proj-cta">
-              <span data-i18n="proj.open">open project</span>
+              <span data-i18n="proj.open">ouvrir le projet</span>
               <i data-lucide="arrow-right"></i>
             </div>
           </div>
@@ -382,12 +382,12 @@
 
         <article class="proj" data-project="AW : Heart Of The Unreturned" data-status="past">
           <div class="proj-cover">
-            <img src="images/hotu1.png" alt="HOTU cover" loading="lazy">
+            <img src="images/hotu1.png" data-i18n-attr="alt:ui.385" alt="Illustration de HOTU" loading="lazy">
             <div class="proj-cover-grad"></div>
             <span class="proj-status proj-status--wip">
-              <span class="proj-status-dot"></span> past project
+              <span class="proj-status-dot"></span> <span data-en="past project" data-fr="ancien projet">ancien projet</span>
             </span>
-            <a href="https://www.roblox.com/games/132429881613824/ABYSS-WORLD-HOTU" class="proj-ext" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="open external">
+            <a href="https://www.roblox.com/games/132429881613824/ABYSS-WORLD-HOTU" class="proj-ext" target="_blank" rel="noopener" onclick="event.stopPropagation()" data-i18n-attr="aria-label:ui.390" aria-label="Ouvrir Roblox">
               <i data-lucide="arrow-up-right"></i>
             </a>
           </div>
@@ -398,9 +398,9 @@
               <span class="proj-eyebrow">lua</span>
             </div>
             <h3 class="proj-title">Heart of the Unreturned</h3>
-            <p class="proj-desc" data-en="a team project i used to work on, mainly fixing bugs. i’m no longer involved." data-fr="un ancien projet en équipe, surtout de la correction de bugs. je n’y travaille plus.">a team project i used to work on, mainly fixing bugs. i’m no longer involved.</p>
+            <p class="proj-desc" data-en="a team project i used to work on, mainly fixing bugs. i’m no longer involved." data-fr="Un jeu créé en équipe. Je m’occupais surtout de corriger les bugs.">Un jeu créé en équipe. Je m’occupais surtout de corriger les bugs.</p>
             <div class="proj-cta">
-              <span data-i18n="proj.open">open project</span>
+              <span data-i18n="proj.open">ouvrir le projet</span>
               <i data-lucide="arrow-right"></i>
             </div>
           </div>
@@ -408,63 +408,63 @@
 
 
 
-<article class="proj" data-project="small Luau games" data-status="wip"><div class="proj-body"><h3 class="proj-title">small Luau games</h3><p class="proj-desc" data-en="small games and experiments in Luau." data-fr="des petits jeux et expérimentations en Luau.">small games and experiments in Luau.</p><div class="proj-cta"><span data-i18n="proj.open">open project</span><i data-lucide="arrow-right"></i></div></div></article>
+<article class="proj" data-project="small Luau games" data-status="wip"><div class="proj-body"><h3 class="proj-title" data-en="small Luau games" data-fr="petits jeux en Luau">petits jeux en Luau</h3><p class="proj-desc" data-en="small games and experiments in Luau." data-fr="Des petits jeux et des expériences en Luau.">Des petits jeux et des expériences en Luau.</p><div class="proj-cta"><span data-i18n="proj.open">ouvrir le projet</span><i data-lucide="arrow-right"></i></div></div></article>
 
       </div>
     </div>
 
     <div id="now" class="tab">
-      <div class="section-tag" data-i18n="now.tag">// now</div>
-      <h2 class="section-title" data-i18n="now.title">Now</h2>
-      <p class="now-intro" data-i18n="now.intro">what i'm working on these days. updated december 2026.</p>
+      <div class="section-tag" data-i18n="now.tag">// actu</div>
+      <h2 class="section-title" data-i18n="now.title">En ce moment</h2>
+      <p class="now-intro" data-i18n="now.intro">Ce qui m’occupe ces jours-ci. Dernière mise à jour en décembre 2026.</p>
 
       <div class="now-dash">
 
 
         <div class="now-card now-card--focus">
-          <div class="card-label"><i data-lucide="target"></i> current focus</div>
+          <div class="card-label"><i data-lucide="target"></i> <span data-en="current focus" data-fr="en ce moment">en ce moment</span></div>
           <div class="now-focus-body">
             <div class="now-focus-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 24 24" style="stroke:none;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
             </div>
             <div>
               <div class="now-focus-title">angxl.dev.hub</div>
-              <div class="now-focus-sub">this site: new copy, cleaner layout</div>
+              <div class="now-focus-sub" data-en="this site: new copy, cleaner layout" data-fr="ce site · réécriture des textes et mise en page plus claire">ce site · réécriture des textes et mise en page plus claire</div>
             </div>
           </div>
         </div>
 
         <div class="now-card now-card--status">
-          <div class="card-label"><i data-lucide="radio"></i> live status</div>
+          <div class="card-label"><i data-lucide="radio"></i> <span data-en="live status" data-fr="état actuel">état actuel</span></div>
           <div class="now-status-body">
             <div class="now-status-row">
               <span class="now-status-key">discord</span>
-              <span class="now-status-val" id="nsDiscord"><span class="live">●</span> loading...</span>
+              <span class="now-status-val" id="nsDiscord"><span class="live">●</span> <span data-en="loading…" data-fr="chargement…">chargement…</span></span>
             </div>
             <div class="now-status-row now-np-row" id="nsNpRow" style="display:none;">
-              <span class="now-status-key">listening</span>
+              <span class="now-status-key" data-en="listening" data-fr="à l’écoute">à l’écoute</span>
               <span class="now-status-val" id="nsNpVal"> </span>
             </div>
             <div class="now-status-row">
-              <span class="now-status-key">uptime</span>
+              <span class="now-status-key" data-en="uptime" data-fr="temps écoulé">temps écoulé</span>
               <span class="now-status-val" id="nsUptime"> </span>
             </div>
             <div class="now-status-row">
-              <span class="now-status-key">projects</span>
-              <span class="now-status-val"><span class="accent" id="nsProjCount">0</span> shipped</span>
+              <span class="now-status-key" data-en="projects" data-fr="projets">projets</span>
+              <span class="now-status-val"><span class="accent" id="nsProjCount">0</span> <span data-en="shipped" data-fr="présentés">présentés</span></span>
             </div>
           </div>
         </div>
 
         <div class="now-card now-card--activity" style="grid-column:1/-1;">
-          <div class="card-label"><i data-lucide="git-commit-horizontal"></i> recent commits</div>
+          <div class="card-label"><i data-lucide="git-commit-horizontal"></i> <span data-en="recent commits" data-fr="derniers commits">derniers commits</span></div>
           <div class="now-activity-body" id="nowGitLog">
-            <div class="now-loading">fetching...</div>
+            <div class="now-loading" data-en="fetching..." data-fr="chargement…">chargement…</div>
           </div>
         </div>
 
         <div class="now-card now-card--music" id="npCard" style="display:none;">
-          <div class="card-label"><i data-lucide="disc-3"></i> now playing</div>
+          <div class="card-label"><i data-lucide="disc-3"></i> <span data-en="now playing" data-fr="en écoute">en écoute</span></div>
           <div class="now-music-body">
             <img id="npArt" class="np-art" src="" alt="">
             <div class="now-music-info">
@@ -475,12 +475,12 @@
         </div>
 
         <div class="now-card now-card--meta">
-          <div class="card-label"><i data-lucide="hash"></i> site stats</div>
+          <div class="card-label"><i data-lucide="hash"></i> <span data-en="site stats" data-fr="statistiques du site">statistiques du site</span></div>
           <div class="now-meta-body">
-            <div class="now-meta-row"><span class="now-meta-key">files</span><span class="now-meta-val" id="nsFiles"> </span></div>
+            <div class="now-meta-row"><span class="now-meta-key" data-en="files" data-fr="fichiers">fichiers</span><span class="now-meta-val" id="nsFiles"> </span></div>
             <div class="now-meta-row"><span class="now-meta-key">css</span><span class="now-meta-val" id="nsCss"> </span></div>
             <div class="now-meta-row"><span class="now-meta-key">js</span><span class="now-meta-val" id="nsJs"> </span></div>
-            <div class="now-meta-row"><span class="now-meta-key">updated</span><span class="now-meta-val now-meta-ts" id="nowUpdated"> </span></div>
+            <div class="now-meta-row"><span class="now-meta-key" data-en="updated" data-fr="mise à jour">mise à jour</span><span class="now-meta-val now-meta-ts" id="nowUpdated"> </span></div>
           </div>
         </div>
 
@@ -488,43 +488,43 @@
 
       <div class="now-journal-head">
         <span class="section-tag">// journal</span>
-        <h3 class="now-journal-title" data-i18n="now.journal">What I'm into lately</h3>
+        <h3 class="now-journal-title" data-i18n="now.journal">Ce qui m'occupe en ce moment</h3>
       </div>
 
       <div class="now-journal">
-<article class="now-jcard"><div class="now-jcard-head"><h4 data-en="working on" data-fr="en cours">working on</h4></div><ul class="now-jlist"><li data-en="small Luau games on the side." data-fr="des petits jeux Luau à côté.">small Luau games on the side.</li></ul></article>
-<article class="now-jcard"><div class="now-jcard-head"><h4 data-en="learning" data-fr="j’apprends">learning</h4></div><ul class="now-jlist"><li data-en="C#." data-fr="C#.">C#.</li></ul></article>
+<article class="now-jcard"><div class="now-jcard-head"><h4 data-en="working on" data-fr="en cours">en cours</h4></div><ul class="now-jlist"><li data-en="small Luau games on the side." data-fr="Des petits jeux en Luau sur mon temps libre.">Des petits jeux en Luau sur mon temps libre.</li></ul></article>
+<article class="now-jcard"><div class="now-jcard-head"><h4 data-en="learning" data-fr="j’apprends">j’apprends</h4></div><ul class="now-jlist"><li data-en="C#." data-fr="C#.">C#.</li></ul></article>
 
 </div></div>
     <div id="uses" class="tab">
-      <div class="section-tag" data-i18n="uses.tag">// uses</div>
-      <h2 class="section-title" data-i18n="uses.title">My Setup</h2>
-      <p class="uses-intro" data-i18n="uses.intro">what's on my desk and what i use.</p>
+      <div class="section-tag" data-i18n="uses.tag">// matériel</div>
+      <h2 class="section-title" data-i18n="uses.title">Mon matériel</h2>
+      <p class="uses-intro" data-i18n="uses.intro">Ce que j’ai sur mon bureau et les outils que j’utilise au quotidien.</p>
 
       <div class="uses-grid uses-grid--v2">
 
         <section class="uses-card">
           <div class="uses-card-head">
             <span class="uses-card-icon"><i data-lucide="monitor"></i></span>
-            <h3 class="uses-card-title" data-i18n="uses.hardware">Hardware</h3>
+            <h3 class="uses-card-title" data-i18n="uses.hardware">Matériel</h3>
           </div>
           <div class="uses-list">
-            <div class="uses-item"><span class="uses-name">GPU</span><span class="uses-val">RX 9060 XT · 16 GB VRAM</span></div><div class="uses-item"><span class="uses-name">CPU</span><span class="uses-val">Ryzen 5 7500X3D</span></div><div class="uses-item"><span class="uses-name">RAM</span><span class="uses-val">32 GB DDR5</span></div>
-            <div class="uses-item"><span class="uses-name">Keyboard</span><span class="uses-val">Logitech keyboard</span></div>
-            <div class="uses-item"><span class="uses-name">Mouse</span><span class="uses-val">Razer DeathAdder V2</span></div>
-            <div class="uses-item uses-item--soon"><span class="uses-name">Headset</span><span class="uses-soon">Razer BlackShark V2</span></div>
+            <div class="uses-item"><span class="uses-name">GPU</span><span class="uses-val" data-en="RX 9060 XT · 16 GB VRAM" data-fr="RX 9060 XT · 16 Go VRAM">RX 9060 XT · 16 Go VRAM</span></div><div class="uses-item"><span class="uses-name">CPU</span><span class="uses-val">Ryzen 5 7500X3D</span></div><div class="uses-item"><span class="uses-name">RAM</span><span class="uses-val" data-en="32 GB DDR5" data-fr="32 Go DDR5">32 Go DDR5</span></div>
+            <div class="uses-item"><span class="uses-name" data-en="Keyboard" data-fr="Clavier">Clavier</span><span class="uses-val" data-en="Logitech keyboard" data-fr="Logitech">Logitech</span></div>
+            <div class="uses-item"><span class="uses-name" data-en="Mouse" data-fr="Souris">Souris</span><span class="uses-val">Razer DeathAdder V2</span></div>
+            <div class="uses-item uses-item--soon"><span class="uses-name" data-en="Headset" data-fr="Casque">Casque</span><span class="uses-soon">Razer BlackShark V2</span></div>
           </div>
         </section>
 
         <section class="uses-card">
           <div class="uses-card-head">
             <span class="uses-card-icon"><i data-lucide="app-window"></i></span>
-            <h3 class="uses-card-title" data-i18n="uses.software">Software</h3>
+            <h3 class="uses-card-title" data-i18n="uses.software">Logiciels</h3>
           </div>
           <div class="uses-list">
-            <div class="uses-item"><span class="uses-name">OS</span><span class="uses-val">Windows + WSL</span></div>
-            <div class="uses-item"><span class="uses-name">Browser</span><span class="uses-val">Chrome · DevTools daily</span></div>
-            <div class="uses-item"><span class="uses-name">Music</span><span class="uses-val">Spotify</span></div>
+            <div class="uses-item"><span class="uses-name" data-en="OS" data-fr="Système">Système</span><span class="uses-val">Windows + WSL</span></div>
+            <div class="uses-item"><span class="uses-name" data-en="Browser" data-fr="Navigateur">Navigateur</span><span class="uses-val" data-en="Chrome · DevTools daily" data-fr="Chrome · outils de développement au quotidien">Chrome · outils de développement au quotidien</span></div>
+            <div class="uses-item"><span class="uses-name" data-en="Music" data-fr="Musique">Musique</span><span class="uses-val">Spotify</span></div>
 
           </div>
         </section>
@@ -532,26 +532,26 @@
         <section class="uses-card">
           <div class="uses-card-head">
             <span class="uses-card-icon"><i data-lucide="terminal"></i></span>
-            <h3 class="uses-card-title" data-i18n="uses.development">Development Tools</h3>
+            <h3 class="uses-card-title" data-i18n="uses.development">Outils de développement</h3>
           </div>
           <div class="uses-list">
-            <div class="uses-item"><span class="uses-name">Editor</span><span class="uses-val">VS Code</span></div>
+            <div class="uses-item"><span class="uses-name" data-en="Editor" data-fr="Éditeur">Éditeur</span><span class="uses-val">VS Code</span></div>
             <div class="uses-item"><span class="uses-name">Terminal</span><span class="uses-val">Windows Terminal + zsh</span></div>
-            <div class="uses-item"><span class="uses-name">Version Control</span><span class="uses-val">Git + GitHub</span></div>
-            <div class="uses-item"><span class="uses-name">Languages</span><span class="uses-val">Lua/Luau · Python · JS · PHP · HTML · CSS · C#</span></div>
-            <div class="uses-item"><span class="uses-name">Learning</span><span class="uses-val">C#</span></div>
+            <div class="uses-item"><span class="uses-name" data-en="Version Control" data-fr="Gestion de versions">Gestion de versions</span><span class="uses-val">Git + GitHub</span></div>
+            <div class="uses-item"><span class="uses-name" data-en="Languages" data-fr="Langages">Langages</span><span class="uses-val">Lua/Luau · Python · JS · PHP · HTML · CSS · C#</span></div>
+            <div class="uses-item"><span class="uses-name" data-en="Learning" data-fr="En apprentissage">En apprentissage</span><span class="uses-val">C#</span></div>
           </div>
         </section>
 
         <section class="uses-card">
           <div class="uses-card-head">
             <span class="uses-card-icon"><i data-lucide="palette"></i></span>
-            <h3 class="uses-card-title" data-i18n="uses.art">Art &amp; Design Tools</h3>
+            <h3 class="uses-card-title" data-i18n="uses.art">Création graphique et vidéo</h3>
           </div>
           <div class="uses-list">
-            <div class="uses-item"><span class="uses-name">Video</span><span class="uses-val">Premiere Pro</span></div>
-            <div class="uses-item"><span class="uses-name">Digital Art</span><span class="uses-val">Krita</span></div>
-            <div class="uses-item"><span class="uses-name">Type</span><span class="uses-val">DM Mono · Syne · Cormorant</span></div>
+            <div class="uses-item"><span class="uses-name" data-en="Video" data-fr="Vidéo">Vidéo</span><span class="uses-val">Premiere Pro</span></div>
+            <div class="uses-item"><span class="uses-name" data-en="Digital Art" data-fr="Dessin numérique">Dessin numérique</span><span class="uses-val">Krita</span></div>
+            <div class="uses-item"><span class="uses-name" data-en="Type" data-fr="Polices">Polices</span><span class="uses-val">DM Mono · Syne · Cormorant</span></div>
 
           </div>
         </section>
@@ -559,11 +559,11 @@
         <section class="uses-card">
           <div class="uses-card-head">
             <span class="uses-card-icon"><i data-lucide="check-circle-2"></i></span>
-            <h3 class="uses-card-title" data-i18n="uses.productivity">Productivity</h3>
+            <h3 class="uses-card-title" data-i18n="uses.productivity">Productivité</h3>
           </div>
           <div class="uses-list">
-            <div class="uses-item"><span class="uses-name">Media hosting</span><span class="uses-val">Cloudinary</span></div>
-            <div class="uses-item"><span class="uses-name">Presence</span><span class="uses-val">Lanyard (Discord)</span></div>
+            <div class="uses-item"><span class="uses-name" data-en="Media hosting" data-fr="Hébergement des médias">Hébergement des médias</span><span class="uses-val">Cloudinary</span></div>
+            <div class="uses-item"><span class="uses-name" data-en="Presence" data-fr="Statut">Statut</span><span class="uses-val">Lanyard (Discord)</span></div>
 
           </div>
         </section>
@@ -578,11 +578,11 @@
 <div id="bsodOverlay" class="bsod-overlay" aria-hidden="true" onclick="closeBsod()">
   <div class="bsod-content">
     <div class="bsod-emoji">:(</div>
-    <div class="bsod-title">Your PC ran into a problem and needs to restart.</div>
-    <div class="bsod-sub">We're just collecting some error info, and then we'll restart for you.</div>
-    <div class="bsod-pct" id="bsodPct">0% complete</div>
-    <div class="bsod-code">Stop code: <span>TOO_MUCH_CODING</span></div>
-    <div class="bsod-hint">click anywhere to dismiss</div>
+    <div class="bsod-title" data-en="Your PC ran into a problem and needs to restart." data-fr="Votre PC a rencontré un problème et doit redémarrer.">Votre PC a rencontré un problème et doit redémarrer.</div>
+    <div class="bsod-sub" data-en="We're just collecting some error info, and then we'll restart for you." data-fr="Nous recueillons des informations sur l’erreur avant de redémarrer.">Nous recueillons des informations sur l’erreur avant de redémarrer.</div>
+    <div class="bsod-pct" id="bsodPct">0 % terminé</div>
+    <div class="bsod-code"><span data-en="Stop code:" data-fr="Code d’arrêt :">Code d’arrêt :</span> <span>TOO_MUCH_CODING</span></div>
+    <div class="bsod-hint" data-en="click anywhere to dismiss" data-fr="clique n’importe où pour fermer">clique n’importe où pour fermer</div>
   </div>
 </div>
 
@@ -619,14 +619,14 @@
         <div class="pmodal-divider"></div>
         <p class="pmodal-desc" id="pModalDescription">Description goes here.</p>
         <section id="lumenPreview" class="lumen-preview" hidden aria-labelledby="lumenPreviewTitle">
-          <h3 id="lumenPreviewTitle" data-en="Lumen interface demo" data-fr="Démo de l’interface Lumen">Lumen interface demo</h3>
+          <h3 id="lumenPreviewTitle" data-en="Lumen interface demo" data-fr="Démo de l’interface Lumen">Démo de l’interface Lumen</h3>
           <div class="lumen-preview-panel" data-theme="dark">
             <div class="lumen-window-title">Lumen · UI preview</div>
             <label class="lumen-search">
-              <span data-en="Search controls" data-fr="Rechercher un réglage">Search controls</span>
+              <span data-en="Search controls" data-fr="Rechercher un réglage">Rechercher un réglage</span>
               <input id="lumenSearch" type="search" autocomplete="off">
             </label>
-            <p id="lumenSearchEmpty" role="status" hidden data-en="No matching controls." data-fr="Aucun réglage trouvé.">No matching controls.</p>
+            <p id="lumenSearchEmpty" role="status" hidden data-en="No matching controls." data-fr="Aucun réglage trouvé.">Aucun réglage trouvé.</p>
             <div class="lumen-window-body">
               <div class="lumen-tabs" role="group" aria-label="Lumen">
                 <button type="button" data-lumen-tab="Combat" aria-pressed="true" aria-controls="lumen-panel-Combat"><span>Combat</span></button>
@@ -635,8 +635,8 @@
                 <button type="button" data-lumen-tab="Auto" aria-pressed="false" aria-controls="lumen-panel-Auto"><span>Auto</span></button>
                 <button type="button" data-lumen-tab="Exploit" aria-pressed="false" aria-controls="lumen-panel-Exploit"><span>Exploit</span></button>
                 <button type="button" data-lumen-tab="AutoBuilder" aria-pressed="false" aria-controls="lumen-panel-AutoBuilder"><span>AutoBuilder</span></button>
-                <button type="button" data-lumen-tab="layout" aria-pressed="false" aria-controls="lumen-panel-layout"><span data-en="Layout" data-fr="Disposition">Layout</span></button>
-                <button type="button" data-lumen-tab="settings" aria-pressed="false" aria-controls="lumen-panel-settings"><span data-en="Settings" data-fr="Réglages">Settings</span></button>
+                <button type="button" data-lumen-tab="layout" aria-pressed="false" aria-controls="lumen-panel-layout"><span data-en="Layout" data-fr="Disposition">Disposition</span></button>
+                <button type="button" data-lumen-tab="settings" aria-pressed="false" aria-controls="lumen-panel-settings"><span data-en="Settings" data-fr="Réglages">Réglages</span></button>
               </div>
               <div class="lumen-columns" id="lumen-panel-Combat" data-lumen-panel="Combat">
                 <fieldset>
@@ -868,16 +868,16 @@
               </div>
               <div class="lumen-columns lumen-layout" id="lumen-panel-layout" data-lumen-panel="layout" hidden>
                 <fieldset>
-                  <legend data-en="Display" data-fr="Affichage">Display</legend>
-                  <label data-lumen-control><input type="checkbox" class="lumen-show-caption" checked><span data-en="Show caption" data-fr="Afficher la légende">Show caption</span></label>
-                  <label data-lumen-control><input type="checkbox" class="lumen-show-outline" checked><span data-en="Show outline" data-fr="Afficher le contour">Show outline</span></label>
-                  <label data-lumen-control><input type="checkbox" class="lumen-compact"><span data-en="Compact spacing" data-fr="Espacement compact">Compact spacing</span></label>
-                  <label data-lumen-control><input type="checkbox" class="lumen-grid"><span data-en="Show grid" data-fr="Afficher la grille">Show grid</span></label>
-                  <label data-lumen-control><span data-en="Preview size" data-fr="Taille de l’aperçu">Preview size</span><input id="lumenPreviewSize" type="range" min="60" max="140" value="100"></label>
+                  <legend data-en="Display" data-fr="Affichage">Affichage</legend>
+                  <label data-lumen-control><input type="checkbox" class="lumen-show-caption" checked><span data-en="Show caption" data-fr="Afficher la légende">Afficher la légende</span></label>
+                  <label data-lumen-control><input type="checkbox" class="lumen-show-outline" checked><span data-en="Show outline" data-fr="Afficher le contour">Afficher le contour</span></label>
+                  <label data-lumen-control><input type="checkbox" class="lumen-compact"><span data-en="Compact spacing" data-fr="Espacement compact">Espacement compact</span></label>
+                  <label data-lumen-control><input type="checkbox" class="lumen-grid"><span data-en="Show grid" data-fr="Afficher la grille">Afficher la grille</span></label>
+                  <label data-lumen-control><span data-en="Preview size" data-fr="Taille de l’aperçu">Taille de l’aperçu</span><input id="lumenPreviewSize" type="range" min="60" max="140" value="100"></label>
                 </fieldset>
                 <fieldset>
-                  <legend data-en="Preview" data-fr="Aperçu">Preview</legend>
-                  <div class="lumen-preview-sample"><span data-en="Sample panel" data-fr="Panneau d’exemple">Sample panel</span></div>
+                  <legend data-en="Preview" data-fr="Aperçu">Aperçu</legend>
+                  <div class="lumen-preview-sample"><span data-en="Sample panel" data-fr="Panneau d’exemple">Panneau d’exemple</span></div>
                 </fieldset>
               </div>
               <div class="lumen-columns lumen-settings" id="lumen-panel-settings" data-lumen-panel="settings" hidden>
@@ -886,14 +886,14 @@
                   <label data-lumen-control><input type="checkbox"><span>WalkSpeed Indicator</span></label>
                 </fieldset>
                 <fieldset data-lumen-control>
-                  <legend data-en="Theme" data-fr="Thème">Theme</legend>
+                  <legend data-en="Theme" data-fr="Thème">Thème</legend>
                   <select id="lumenPreviewTheme" aria-label="Theme / Thème">
-                    <option value="dark" data-en="Dark" data-fr="Sombre">Dark</option>
-                    <option value="light" data-en="Light" data-fr="Clair">Light</option>
+                    <option value="dark" data-en="Dark" data-fr="Sombre">Sombre</option>
+                    <option value="light" data-en="Light" data-fr="Clair">Clair</option>
                   </select>
                 </fieldset>
                 <fieldset data-lumen-control>
-                  <legend data-en="Accent color" data-fr="Couleur d’accent">Accent color</legend>
+                  <legend data-en="Accent color" data-fr="Couleur d’accent">Couleur d’accent</legend>
                   <input id="lumenPreviewAccent" type="color" value="#0055ff" aria-label="Accent color / Couleur d’accent">
                 </fieldset>
               </div>
@@ -902,7 +902,7 @@
           <video id="lumenPreviewVideo" controls playsinline preload="metadata" hidden></video>
         </section>
         <div class="pmodal-divider"></div>
-        <div class="pmodal-roadmap-label">// roadmap</div>
+        <div class="pmodal-roadmap-label" data-en="// roadmap" data-fr="// détails du projet">// détails du projet</div>
         <div class="pmodal-tabs" id="pModalTabBtns"></div>
         <div class="pmodal-roadmap-content" id="pModalRoadmapContent"></div>
       </div>
@@ -918,21 +918,21 @@
 
 <div id="settingsModal" class="modal">
   <div class="modal-box">
-    <h2 data-i18n="set.title">Settings</h2>
-    <p data-i18n="set.theme">Choose your theme</p>
+    <h2 data-i18n="set.title">Réglages</h2>
+    <p data-i18n="set.theme">Choisis ton thème</p>
     <div class="theme-grid">
-      <button onclick="setTheme('pfp'); updateThemeButtons();">PFP</button>
-      <button onclick="setTheme('midnight'); updateThemeButtons();">Midnight</button>
+      <button onclick="setTheme('pfp'); updateThemeButtons();" data-en="PFP" data-fr="Avatar">Avatar</button>
+      <button onclick="setTheme('midnight'); updateThemeButtons();" data-en="Midnight" data-fr="Bleu nuit">Bleu nuit</button>
       <button onclick="setTheme('orange'); updateThemeButtons();">Orange</button>
-      <button onclick="setTheme('red'); updateThemeButtons();">Red</button>
-      <button onclick="setTheme('blue'); updateThemeButtons();">Blue</button>
-      <button onclick="setTheme('green'); updateThemeButtons();">Green</button>
-      <button onclick="setTheme('purple'); updateThemeButtons();">Purple</button>
-      <button onclick="setTheme('pink'); updateThemeButtons();">Pink</button>
+      <button onclick="setTheme('red'); updateThemeButtons();" data-en="Red" data-fr="Rouge">Rouge</button>
+      <button onclick="setTheme('blue'); updateThemeButtons();" data-en="Blue" data-fr="Bleu">Bleu</button>
+      <button onclick="setTheme('green'); updateThemeButtons();" data-en="Green" data-fr="Vert">Vert</button>
+      <button onclick="setTheme('purple'); updateThemeButtons();" data-en="Purple" data-fr="Violet">Violet</button>
+      <button onclick="setTheme('pink'); updateThemeButtons();" data-en="Pink" data-fr="Rose">Rose</button>
       <button onclick="setTheme('cyan'); updateThemeButtons();">Cyan</button>
-      <button onclick="setTheme('rose'); updateThemeButtons();">Rose</button>
+      <button onclick="setTheme('rose'); updateThemeButtons();" data-en="Rose" data-fr="Vieux rose">Vieux rose</button>
     </div>
-    <button onclick="closeSettings()" style="background:var(--amber-dim);border:1px solid var(--amber-dim2);color:var(--amber);" data-i18n="set.close">Close</button>
+    <button onclick="closeSettings()" style="background:var(--amber-dim);border:1px solid var(--amber-dim2);color:var(--amber);" data-i18n="set.close">Fermer</button>
   </div>
 </div>
 
@@ -940,14 +940,14 @@
   <div class="palette-box">
     <div class="palette-input-row">
       <i data-lucide="search"></i>
-      <input id="paletteInput" type="text" placeholder="type a command..." autocomplete="off" spellcheck="false">
+      <input id="paletteInput" type="text" data-i18n-attr="placeholder:ui.943" placeholder="Rechercher une commande…" autocomplete="off" spellcheck="false">
       <kbd class="palette-esc">esc</kbd>
     </div>
     <div class="palette-results" id="paletteResults"></div>
     <div class="palette-foot">
-      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
-      <span><kbd>↵</kbd> select</span>
-      <span><kbd>esc</kbd> close</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> <span data-en="navigate" data-fr="naviguer">naviguer</span></span>
+      <span><kbd>↵</kbd> <span data-en="select" data-fr="sélectionner">sélectionner</span></span>
+      <span><kbd>esc</kbd> <span data-en="close" data-fr="fermer">fermer</span></span>
     </div>
   </div>
 </div>
@@ -955,18 +955,18 @@
 <div id="shortcuts" class="shortcuts" aria-hidden="true">
   <div class="shortcuts-box">
     <div class="shortcuts-head">
-      <span><i data-lucide="keyboard"></i> keyboard shortcuts</span>
-      <button class="shortcuts-close" onclick="toggleShortcuts(false)" aria-label="close"><i data-lucide="x"></i></button>
+      <span><i data-lucide="keyboard"></i> <span data-en="keyboard shortcuts" data-fr="raccourcis clavier">raccourcis clavier</span></span>
+      <button class="shortcuts-close" onclick="toggleShortcuts(false)" data-i18n-attr="aria-label:ui.959" aria-label="Fermer"><i data-lucide="x"></i></button>
     </div>
     <div class="shortcuts-grid">
-      <div><kbd>1</kbd>–<kbd>4</kbd> jump to tab</div>
-      <div><kbd>g</kbd> then <kbd>h/a/p/f</kbd> vim nav</div>
+      <div><kbd>1</kbd>–<kbd>4</kbd> <span data-en="jump to tab" data-fr="changer d’onglet">changer d’onglet</span></div>
+      <div><kbd>g</kbd> <span data-en="then" data-fr="puis">puis</span> <kbd>h/a/p/n</kbd> <span data-en="vim nav" data-fr="navigation Vim">navigation Vim</span></div>
       <div><kbd>⌘/ctrl</kbd>+<kbd>k</kbd> palette</div>
-      <div><kbd>t</kbd> cycle theme</div>
-      <div><kbd>?</kbd> this menu</div>
-      <div><kbd>esc</kbd> close anything</div>
-      <div><kbd>b</kbd> BSOD easter egg</div>
-      <div><kbd>m</kbd> matrix rain</div>
+      <div><kbd>t</kbd> <span data-en="cycle theme" data-fr="changer de thème">changer de thème</span></div>
+      <div><kbd>?</kbd> <span data-en="this menu" data-fr="ce menu">ce menu</span></div>
+      <div><kbd>esc</kbd> <span data-en="close anything" data-fr="tout fermer">tout fermer</span></div>
+      <div><kbd>b</kbd> <span data-en="BSOD easter egg" data-fr="faux écran bleu">faux écran bleu</span></div>
+      <div><kbd>m</kbd> <span data-en="matrix rain" data-fr="pluie de caractères">pluie de caractères</span></div>
     </div>
   </div>
 </div>
@@ -1003,7 +1003,7 @@
 .gb-name-input:focus{outline:none;border-color:rgba(250,166,26,.6)}
 .gb-discord-mini{font-size:13px;opacity:.85;display:inline-flex;align-items:center;gap:6px}
 </style>
-<script src="index.js?v=likes-1"></script>
+<script src="index.js?v=lang-2"></script>
 <script src="editor.js"></script>
 <script>lucide.createIcons();</script>
 
@@ -1152,13 +1152,13 @@
    █▀█ █▄▀ █▀█ █░▀░█  // .dev
     </pre>
     <div class="boot-stream" id="bootStream"></div>
-    <div class="boot-skip">press any key to skip</div>
+    <div class="boot-skip" data-en="press any key to skip" data-fr="appuie sur une touche pour passer">appuie sur une touche pour passer</div>
   </div>
 </div>
 
 
 <script>
-window.I18N = {"nav.home":{"en":"home","fr":"accueil"},"nav.about":{"en":"about","fr":"à propos"},"nav.projects":{"en":"projects","fr":"projets"},"nav.now":{"en":"now","fr":"actu"},"nav.uses":{"en":"uses","fr":"setup"},"nav.settings":{"en":"settings","fr":"réglages"},"nav.recruiters":{"en":"recruiters space","fr":"espace recruteurs"},"home.eyebrow":{"en":"welcome","fr":"bienvenue"},"home.title":{"en":"Hey,<br>I'm <span>Adam.</span>","fr":"Salut,<br>moi c'est <span>Adam.</span>"},"home.desc":{"en":"I make websites and small Luau games.<br>Learning C# at the moment.","fr":"Je fais des sites web et de petits jeux Luau.<br>J'apprends le C# en ce moment."},"home.viewwork":{"en":"view work","fr":"voir mes projets"},"home.aboutme":{"en":"about me","fr":"à propos de moi"},"home.c.projects":{"en":"// projects","fr":"// projets"},"home.c.days":{"en":"// days alive","fr":"// jours en vie"},"home.c.age":{"en":"// age (live)","fr":"// âge (live)"},"home.c.visitors":{"en":"// visitors","fr":"// visiteurs"},"home.c.ideas":{"en":"// ideas","fr":"// idées"},"home.commits":{"en":"recent commits","fr":"commits récents"},"about.tag":{"en":"// about","fr":"// à propos"},"about.title":{"en":"About me","fr":"Un peu sur moi"},"about.badge":{"en":"18 y/o dev","fr":"dev de 18 ans"},"about.ilike":{"en":"I like","fr":"J'aime"},"about.findme":{"en":"find me","fr":"me trouver"},"about.s1":{"en":"I'm <strong>Adam</strong>, a BTS SIO SISR student in Nantes. Outside class, I build websites, small Luau games and tools for my own projects.","fr":"Moi, c’est <strong>Adam</strong>. J’étudie les systèmes et réseaux en BTS SIO SISR à Nantes. En dehors des cours, je crée des sites, des petits jeux en Luau et des outils pour mes projets."},"about.s2":{"en":"I mostly use JavaScript, PHP and Luau. I’m learning C# and use Python for small scripts.","fr":"J’utilise surtout JavaScript, PHP et Luau. J’apprends le C# et j’utilise Python pour de petits scripts."},"proj.tag":{"en":"// projects","fr":"// projets"},"proj.title":{"en":"Things I've made","fr":"Ce que j'ai fait"},"proj.f.all":{"en":"all","fr":"tous"},"proj.f.live":{"en":"live","fr":"en ligne"},"proj.f.wip":{"en":"wip","fr":"en cours"},"proj.open":{"en":"open project","fr":"ouvrir le projet"},"now.tag":{"en":"// now","fr":"// actu"},"now.title":{"en":"Now","fr":"En ce moment"},"now.journal":{"en":"What I'm into lately","fr":"Ce qui m'occupe en ce moment"},"now.intro":{"en":"what i'm working on these days. updated december 2026.","fr":"ce qui m'occupe en ce moment. mis à jour en décembre 2026."},"now.j1":{"en":"Currently Working On","fr":"En cours de développement"},"now.j2":{"en":"Learning","fr":"Apprentissage"},"now.j3":{"en":"Playing","fr":"Je joue à"},"now.j4":{"en":"Creating","fr":"Je crée"},"now.j5":{"en":"Goals","fr":"Objectifs"},"now.j6":{"en":"Recent Discoveries","fr":"Découvertes récentes"},"uses.tag":{"en":"// uses","fr":"// setup"},"uses.title":{"en":"My Setup","fr":"Mon matériel"},"uses.intro":{"en":"what's on my desk and what i use.","fr":"ce qu'il y a sur mon bureau et les outils que j'utilise."},"uses.hardware":{"en":"Hardware","fr":"Matériel"},"uses.software":{"en":"Software","fr":"Logiciels"},"uses.development":{"en":"Development Tools","fr":"Outils de développement"},"uses.productivity":{"en":"Productivity","fr":"Productivité"},"uses.art":{"en":"Art &amp; Design Tools","fr":"Outils d'art & design"},"uses.setup":{"en":"Setup &amp; Workspace","fr":"Bureau & espace de travail"},"set.title":{"en":"Settings","fr":"Réglages"},"set.theme":{"en":"Choose your theme","fr":"Choisis ton thème"},"set.close":{"en":"Close","fr":"Fermer"}};
+window.I18N = {"nav.home":{"en":"home","fr":"accueil"},"nav.about":{"en":"about","fr":"à propos"},"nav.projects":{"en":"projects","fr":"projets"},"nav.now":{"en":"now","fr":"actu"},"nav.uses":{"en":"uses","fr":"matériel"},"nav.settings":{"en":"settings","fr":"réglages"},"nav.recruiters":{"en":"recruiters space","fr":"espace recruteurs"},"home.eyebrow":{"en":"welcome","fr":"bienvenue"},"home.title":{"en":"Hey,<br>I'm <span>Adam.</span>","fr":"Salut,<br>moi, c’est <span>Adam.</span>"},"home.desc":{"en":"I make websites and small Luau games.<br>Learning C# at the moment.","fr":"Je fais des sites web et de petits jeux Luau.<br>J'apprends le C# en ce moment."},"home.viewwork":{"en":"view work","fr":"voir mes projets"},"home.aboutme":{"en":"about me","fr":"à propos de moi"},"home.c.projects":{"en":"// projects","fr":"// projets"},"home.c.days":{"en":"// days alive","fr":"jours vécus"},"home.c.age":{"en":"// age (live)","fr":"âge en direct"},"home.c.visitors":{"en":"// visitors","fr":"visiteurs"},"home.c.ideas":{"en":"// ideas","fr":"// idées"},"home.commits":{"en":"recent commits","fr":"commits récents"},"about.tag":{"en":"// about","fr":"// à propos"},"about.title":{"en":"About me","fr":"Un peu sur moi"},"about.badge":{"en":"18 y/o dev","fr":"développeur de 18 ans"},"about.ilike":{"en":"I like","fr":"J’aime"},"about.findme":{"en":"find me","fr":"me trouver"},"about.s1":{"en":"I'm <strong>Adam</strong>, a BTS SIO SISR student in Nantes. Outside class, I build websites, small Luau games and tools for my own projects.","fr":"Moi, c’est <strong>Adam</strong>. J’étudie les systèmes et réseaux en BTS SIO SISR à Nantes. En dehors des cours, je crée des sites, des petits jeux en Luau et des outils pour mes projets."},"about.s2":{"en":"I mostly use JavaScript, PHP and Luau. I’m learning C# and use Python for small scripts.","fr":"J’utilise surtout JavaScript, PHP et Luau. J’apprends le C# et j’utilise Python pour de petits scripts."},"proj.tag":{"en":"// projects","fr":"// projets"},"proj.title":{"en":"Things I've made","fr":"Ce que j'ai fait"},"proj.f.all":{"en":"all","fr":"tous"},"proj.f.live":{"en":"live","fr":"en ligne"},"proj.f.wip":{"en":"wip","fr":"en cours"},"proj.open":{"en":"open project","fr":"ouvrir le projet"},"now.tag":{"en":"// now","fr":"// actu"},"now.title":{"en":"Now","fr":"En ce moment"},"now.journal":{"en":"What I'm into lately","fr":"Ce qui m'occupe en ce moment"},"now.intro":{"en":"what i'm working on these days. updated december 2026.","fr":"Ce qui m’occupe ces jours-ci. Dernière mise à jour en décembre 2026."},"now.j1":{"en":"Currently Working On","fr":"En cours de développement"},"now.j2":{"en":"Learning","fr":"Apprentissage"},"now.j3":{"en":"Playing","fr":"Je joue à"},"now.j4":{"en":"Creating","fr":"Je crée"},"now.j5":{"en":"Goals","fr":"Objectifs"},"now.j6":{"en":"Recent Discoveries","fr":"Découvertes récentes"},"uses.tag":{"en":"// uses","fr":"// matériel"},"uses.title":{"en":"My Setup","fr":"Mon matériel"},"uses.intro":{"en":"what's on my desk and what i use.","fr":"Ce que j’ai sur mon bureau et les outils que j’utilise au quotidien."},"uses.hardware":{"en":"Hardware","fr":"Matériel"},"uses.software":{"en":"Software","fr":"Logiciels"},"uses.development":{"en":"Development Tools","fr":"Outils de développement"},"uses.productivity":{"en":"Productivity","fr":"Productivité"},"uses.art":{"en":"Art &amp; Design Tools","fr":"Création graphique et vidéo"},"uses.setup":{"en":"Setup &amp; Workspace","fr":"Bureau & espace de travail"},"set.title":{"en":"Settings","fr":"Réglages"},"set.theme":{"en":"Choose your theme","fr":"Choisis ton thème"},"set.close":{"en":"Close","fr":"Fermer"},"ui.67":{"fr":"Langue","en":"Language"},"ui.81":{"fr":"Espace recruteurs","en":"recruiters space"},"ui.90":{"fr":"Navigation mobile","en":"Mobile navigation"},"ui.124":{"fr":"Navigation principale","en":"Primary navigation"},"ui.171":{"fr":"Terminal d’accueil","en":"terminal welcome"},"ui.198":{"fr":"Âge précis","en":"precise age"},"ui.208":{"fr":"Derniers commits","en":"recent commits"},"ui.336":{"fr":"Films d’Evren Studio","en":"Evren Studio films"},"ui.355":{"fr":"Ancienne version du portfolio personnel","en":"Earlier version of the personal portfolio"},"ui.357":{"fr":"Ouvrir GitHub","en":"open GitHub"},"ui.385":{"fr":"Illustration de HOTU","en":"HOTU cover"},"ui.390":{"fr":"Ouvrir Roblox","en":"open external"},"ui.943":{"fr":"Rechercher une commande…","en":"type a command..."},"ui.959":{"fr":"Fermer","en":"close"}};
 </script>
 <script src="lang.js"></script>
 <script>

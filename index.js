@@ -1,5 +1,15 @@
 const DISCORD_USER_ID = "853310319002517524";
 
+const isFrench = () => document.documentElement.lang === "fr";
+const localText = (fr, en) => isFrench() ? fr : en;
+const statusLabels = { online: "en ligne", idle: "absent", offline: "hors ligne", dnd: "ne pas déranger", available: "disponible" };
+function showStatus(el, key) {
+  el.dataset.statusKey = key;
+  el.textContent = localText(statusLabels[key], key);
+  const terminal = document.getElementById("termStatus");
+  if (terminal && el.id === "statusText") terminal.textContent = el.textContent;
+}
+
 function switchTab(id) {
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
   document.querySelectorAll(".nav-link").forEach(b => b.classList.remove("active"));
@@ -188,7 +198,7 @@ function updatePresence(d) {
   pill.style.borderColor  = s.border;
   pill.style.color        = s.dot;
   document.getElementById("statusDot").style.background = s.dot;
-  document.getElementById("statusText").textContent     = s.text;
+  showStatus(document.getElementById("statusText"), s.text);
 
   let activities = d.activities?.filter(a => a.type === 0 || a.type === 2) || [];
 
@@ -219,7 +229,7 @@ if (!DISCORD_USER_ID) {
   document.getElementById("avatarBig").src = avatar;
   document.getElementById("mobileAvatar").src = avatar;
   document.getElementById("username").textContent = "Adam";
-  document.getElementById("statusText").textContent = "available";
+  showStatus(document.getElementById("statusText"), "available");
 }
 
 function openSettings()  { document.getElementById("settingsModal").classList.add("open"); }
@@ -288,7 +298,25 @@ const projectData = {
 function openProjectModal(projectName) {
   // Temporarily unlisted from the portfolio.
   if (projectName === "Lumen") return;
+  document.getElementById("projectModal").dataset.project = projectName;
   const translations = {
+    "adam.dev   this site": {
+      title: "adam.dev · ce site",
+      intro: "J’ai conçu, développé et mis en ligne le site que tu visites.",
+      description: "J’ai créé l’interface en HTML, CSS et JavaScript, sans framework. Elle intègre un terminal animé, mon statut Discord et des galeries de projets.",
+      action: { ...projectData["adam.dev   this site"].action, label: "Voir sur GitHub" },
+      roadmap: [
+        { cat: "Objectif", title: "Présenter mon travail", desc: "Un portfolio qui évolue avec mes projets.", items: ["Montrer mes réalisations web et mes jeux", "Tester de nouvelles interactions"], status: "done" },
+        { cat: "Technologies", title: "Architecture du site", desc: "Une interface en JavaScript et un serveur Node.js.", items: ["HTML, CSS et JavaScript", "API REST avec Express", "Stockage avec SQLite", "Connexion via Discord OAuth2"], status: "done" },
+        { cat: "Fonctions", title: "Navigation et activité", desc: "Le site affiche mon activité récente.", items: ["Statut Discord, musique et derniers commits", "Palette de commandes et raccourcis clavier"], status: "done" },
+        { cat: "Défis", title: "Sécuriser les accès", desc: "Le serveur vérifie les autorisations.", items: ["Protection des données de connexion", "Validation des saisies et limitation des requêtes", "Vérification des rôles côté serveur"], status: "done" }
+      ]
+    },
+    "AW : Heart Of The Unreturned": {
+      intro: "Un jeu de parkour sur Roblox inspiré d’Abyss World, créé en équipe.",
+      description: "Je m’occupais surtout de corriger les bugs. Je ne participe plus au développement du jeu.",
+      action: { ...projectData["AW : Heart Of The Unreturned"].action, label: "Jouer sur Roblox" }
+    },
     "Evren Studio": {
       intro: "J’ai créé le portfolio d’Evren pour présenter ses films.",
       description: "Avec le CMS que j’ai développé, Evren peut modifier les titres, les affiches et les vidéos sans toucher au code. La fiche du film UMAMI reprend les informations saisies dans le CMS.",
@@ -296,7 +324,7 @@ function openProjectModal(projectName) {
       action: { ...projectData[projectName].action, label: "Voir le site" },
     },
     "Lumen": { lang: "// projet personnel", intro: "mon projet principal en ce moment.", description: "un projet d’outils en Luau." },
-    "small Luau games": { intro: "des petits jeux et expérimentations.", description: "des petits jeux et expérimentations que je réalise en Luau." }
+    "small Luau games": { title: "petits jeux en Luau", intro: "des petits jeux et expérimentations.", description: "des petits jeux et expérimentations que je réalise en Luau." }
   };
   const data = { ...(projectData[projectName] || {}), ...(document.documentElement.lang === "fr" ? translations[projectName] : {}) };
   const images = data.images || [];
@@ -308,7 +336,7 @@ function openProjectModal(projectName) {
   document.querySelector(".pmodal-gallery-main").parentElement.hidden = images.length === 0;
 
   document.getElementById("pModalLang").textContent        = data.lang        || "// project";
-  document.getElementById("pModalTitle").textContent       = projectName;
+  document.getElementById("pModalTitle").textContent       = (data.title || projectName);
   document.getElementById("pModalIntro").textContent       = data.intro        || "";
   document.getElementById("pModalDescription").textContent = data.description  || "";
 
@@ -320,11 +348,11 @@ function openProjectModal(projectName) {
   views.replaceChildren();
   views.hidden = !data.views;
   thumbs.hidden = !!data.views;
-  mainImg.alt = projectName;
+  mainImg.alt = (data.title || projectName);
   if (data.views) {
     const selectView = i => {
       mainImg.src = images[i];
-      mainImg.alt = projectName + " · " + data.views[i];
+      mainImg.alt = (data.title || projectName) + " · " + data.views[i];
       Array.from(views.children).forEach((button, idx) => {
         button.setAttribute("aria-pressed", String(idx === i));
       });
@@ -380,7 +408,7 @@ function openProjectModal(projectName) {
       tabBtns.appendChild(btn);
 
       const statusClass = item.status === "done" ? "pmodal-status-done" : "pmodal-status-wip";
-      const statusText  = item.status === "done" ? "done" : "in progress";
+      const statusText = item.status === "done" ? localText("terminé", "done") : localText("en cours", "in progress");
       const panel = document.createElement("div");
       panel.className = "pmodal-roadmap-panel" + (i === 0 ? " active" : "");
       panel.id = `pRoadmapPanel-${i}`;
@@ -582,11 +610,18 @@ function fmtDuration(ms) {
   const h = Math.floor((s % 86400) / 3600);
   const m = Math.floor((s % 3600) / 60);
   const ss = s % 60;
-  return `${days.toLocaleString()}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(ss).padStart(2,'0')}s`;
+  return `${days.toLocaleString(document.documentElement.lang)}${localText("j","d")} ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(ss).padStart(2,'0')}s`;
 }
 function relativeTime(iso) {
   const diff = Date.now() - new Date(iso).getTime();
   const m = Math.floor(diff / 60000);
+  if (isFrench()) {
+    if (m < 1) return "à l’instant";
+    if (m < 60) return `il y a ${m} min`;
+    if (m < 1440) return `il y a ${Math.floor(m / 60)} h`;
+    const days = Math.floor(m / 1440);
+    return days < 30 ? `il y a ${days} j` : `il y a ${Math.floor(days / 30)} mois`;
+  }
   if (m < 1)   return "just now";
   if (m < 60)  return `${m} min ago`;
   const h = Math.floor(m / 60);
@@ -597,29 +632,29 @@ function relativeTime(iso) {
   return `${mo} mo ago`;
 }
 
-const BOOT_LINES = [
-  ['dim',    '[    0.000000] booting adam.dev kernel v3.17 ...',                240],
-  ['',       '[    0.0123] checking memory ........... <span class="ok">OK</span> 32gb',                170],
-  ['',       '[    0.0211] verifying display ........... <span class="ok">1920×1080 @ 240hz</span>', 170],
-  ['',       '[    0.0341] mounting /home/adam ....... <span class="ok">OK</span>',                 85],
-  ['',       '[    0.0428] mounting /dev/projects ...... <span class="ok">OK</span>',                85],
-  ['',       '[    0.0512] loading caffeine module .... <span class="ok">OK</span> <span class="dim">(cold coffee detected)</span>', 100],
-  ['',       '[    0.0644] initializing keyboard ....... <span class="ok">OK</span> <span class="dim">(mechanical, loud)</span>',     90],
-  ['',       '[    0.0833] resolving dns api.lanyard.rest <span class="ok">OK</span>',  90],
-  ['',       '[    0.0961] negotiating tls ............. <span class="ok">tls 1.3</span>', 85],
-  ['',       '[    0.1129] starting twinkle subsystem .. <span class="ok">OK</span>',     85],
-  ['',       '[    0.1322] generating constellation map  <span class="ok">22 stars</span>', 100],
-  ['',       '[    0.1547] loading themes .............. <span class="ok">10 themes</span>',  85],
-  ['',       '[    0.1718] mounting cursor pack ........ <span class="ok">★ stars</span>',  85],
-  ['',       '[    0.1922] checking sleep status ....... <span class="warn">DEFICIT</span> <span class="dim">(estimated -3h)</span>', 110],
-  ['',       '[    0.2107] linking discord presence .... <span class="accent">connected</span>', 100],
-  ['',       '[    0.2244] spawning easter eggs ........ <span class="ok">3 sounds</span>',         85],
-  ['',       '[    0.2398] enabling command palette .... <span class="ok">⌘ K</span>',               85],
-  ['',       '[    0.2541] mounting keyboard shortcuts . <span class="ok">OK</span> <span class="dim">(press ?)</span>', 100],
-  ['',       '[    0.2703] indexing projects ........... <span class="ok">2 found</span>',          85],
-  ['',       '[    0.3019] hydrating ui state .......... <span class="ok">OK</span>',                85],
-  ['',       '[    0.3166] running self-tests .......... <span class="ok">112/112 passed</span>',    125],
-  ['dim',    '[    0.3322] all systems nominal',                                                     175],
+const bootLines = () => [
+  ['dim',    '[    0.000000] ' + localText('démarrage du noyau adam.dev v3.17', 'booting adam.dev kernel v3.17 ...'),                240],
+  ['',       '[    0.0123] ' + localText('test mémoire ... <span class="ok">OK</span> 32 Go', 'checking memory ........... <span class="ok">OK</span> 32gb'),                170],
+  ['',       '[    0.0211] ' + localText('test de l’écran ... <span class="ok">1920×1080 @ 240hz</span>', 'verifying display ........... <span class="ok">1920×1080 @ 240hz</span>'), 170],
+  ['',       '[    0.0341] ' + localText('montage de /home/adam ... <span class="ok">OK</span>', 'mounting /home/adam ....... <span class="ok">OK</span>'),                 85],
+  ['',       '[    0.0428] ' + localText('montage de /dev/projects ... <span class="ok">OK</span>', 'mounting /dev/projects ...... <span class="ok">OK</span>'),                85],
+  ['',       '[    0.0512] ' + localText('chargement de la caféine ... <span class="ok">OK</span> <span class="dim">(café froid détecté)</span>', 'loading caffeine module .... <span class="ok">OK</span> <span class="dim">(cold coffee detected)</span>'), 100],
+  ['',       '[    0.0644] ' + localText('initialisation du clavier ... <span class="ok">OK</span> <span class="dim">(mécanique, bruyant)</span>', 'initializing keyboard ....... <span class="ok">OK</span> <span class="dim">(mechanical, loud)</span>'),     90],
+  ['',       '[    0.0833] ' + localText('résolution DNS api.lanyard.rest ... <span class="ok">OK</span>', 'resolving dns api.lanyard.rest <span class="ok">OK</span>'),  90],
+  ['',       '[    0.0961] ' + localText('négociation TLS ... <span class="ok">tls 1.3</span>', 'negotiating tls ............. <span class="ok">tls 1.3</span>'), 85],
+  ['',       '[    0.1129] ' + localText('démarrage du scintillement ... <span class="ok">OK</span>', 'starting twinkle subsystem .. <span class="ok">OK</span>'),     85],
+  ['',       '[    0.1322] ' + localText('création de la carte du ciel ... <span class="ok">22 étoiles</span>', 'generating constellation map  <span class="ok">22 stars</span>'), 100],
+  ['',       '[    0.1547] ' + localText('chargement des thèmes ... <span class="ok">10 thèmes</span>', 'loading themes .............. <span class="ok">10 themes</span>'),  85],
+  ['',       '[    0.1718] ' + localText('chargement des curseurs ... <span class="ok">★ étoiles</span>', 'mounting cursor pack ........ <span class="ok">★ stars</span>'),  85],
+  ['',       '[    0.1922] ' + localText('contrôle du sommeil ... <span class="warn">DÉFICIT</span> <span class="dim">(estimation -3h)</span>', 'checking sleep status ....... <span class="warn">DEFICIT</span> <span class="dim">(estimated -3h)</span>'), 110],
+  ['',       '[    0.2107] ' + localText('connexion à Discord ... <span class="accent">connecté</span>', 'linking discord presence .... <span class="accent">connected</span>'), 100],
+  ['',       '[    0.2244] ' + localText('ajout des surprises ... <span class="ok">3 sons</span>', 'spawning easter eggs ........ <span class="ok">3 sounds</span>'),         85],
+  ['',       '[    0.2398] ' + localText('activation des commandes ... <span class="ok">⌘ K</span>', 'enabling command palette .... <span class="ok">⌘ K</span>'),               85],
+  ['',       '[    0.2541] ' + localText('raccourcis clavier ... <span class="ok">OK</span> <span class="dim">(touche ?)</span>', 'mounting keyboard shortcuts . <span class="ok">OK</span> <span class="dim">(press ?)</span>'), 100],
+  ['',       '[    0.2703] ' + localText('indexation des projets ... <span class="ok">4 trouvés</span>', 'indexing projects ........... <span class="ok">4 found</span>'),          85],
+  ['',       '[    0.3019] ' + localText('initialisation de l’interface ... <span class="ok">OK</span>', 'hydrating ui state .......... <span class="ok">OK</span>'),                85],
+  ['',       '[    0.3166] ' + localText('tests automatiques ... <span class="ok">112/112 réussis</span>', 'running self-tests .......... <span class="ok">112/112 passed</span>'),    125],
+  ['dim',    '[    0.3322] ' + localText('tous les systèmes sont opérationnels', 'all systems nominal'),                                                     175],
   ['',       ''],
   ['accent', '$ ./welcome --user=adam',                                                             225],
 ];
@@ -632,6 +667,7 @@ async function runBoot() {
   const fill   = $('bootProgressFill');
   const pct    = $('bootProgressPct');
   const overlay = $('bootOverlay');
+  if (!overlay) return;
   let skipped = false;
   const skip = () => {
     if (skipped) return;
@@ -643,15 +679,16 @@ async function runBoot() {
   document.addEventListener('keydown', skip, { once: true });
   overlay.addEventListener('click', skip, { once: true });
 
-  for (let i = 0; i < BOOT_LINES.length; i++) {
+  const lines = bootLines();
+  for (let i = 0; i < lines.length; i++) {
     if (skipped) return;
-    const [klass, line, pace = 170] = BOOT_LINES[i];
+    const [klass, line, pace = 170] = lines[i];
     const div = document.createElement('div');
     if (klass) div.className = klass;
     div.innerHTML = line || '&nbsp;';
     stream.appendChild(div);
     
-    const p = Math.round(((i + 1) / BOOT_LINES.length) * 100);
+    const p = Math.round(((i + 1) / lines.length) * 100);
     if (fill) fill.style.width = p + '%';
     if (pct)  pct.textContent  = p + '%';
     await sleep(pace);
@@ -682,7 +719,30 @@ async function runHomeTerminal() {
   await sleep(280);
   cur.style.display = 'none';
 
-  const rows = [
+  const count = terminalRows().length;
+  for (let i = 0; i < count; i++) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    renderTerminalRow(row, i);
+    out.appendChild(row);
+    await sleep(140);
+  }
+  tickTerminal();
+  setInterval(tickTerminal, 1000);
+  const ctr = $('ctrUptime');
+  if (ctr) ctr.textContent = uptimeDays().toLocaleString(document.documentElement.lang);
+}
+
+function terminalRows() {
+  const rows = isFrench() ? [
+    ['pseudo', '<span class="accent">adam</span> <span class="dim">(il)</span>'],
+    ['profil', 'développeur de 18 ans · web + Luau + C#'],
+    ['lieu', 'quelque part sur ma chaise'],
+    ['âge', '<span class="live" id="liveUptime"> </span>'],
+    ['projets', `${document.querySelectorAll('.proj[data-project]').length} projets · web + Luau + outils`],
+    ['actu', 'je développe des <span class="accent">petits jeux en Luau</span>'],
+    ['statut', $('statusText').textContent],
+  ] : [
     ['user',     '<span class="accent">adam</span> <span class="dim">(he/him)</span>'],
     ['role',     '18 y/o dev · web + luau + c#'],
     ['location', 'the chair, somewhere'],
@@ -691,24 +751,21 @@ async function runHomeTerminal() {
     ['now',      'building <span class="accent">small Luau games</span>'],
     ['status',   document.getElementById('statusText')?.textContent || 'unavailable'],
   ];
-  for (const [k, v] of rows) {
-    const div = document.createElement('div');
-    div.className = 'row';
-    div.innerHTML = `<span class="arrow">→</span><span class="key">${k}</span><span class="val">${v}</span>`;
-    out.appendChild(div);
-    await sleep(140);
-  }
+  return rows;
+}
 
+function renderTerminalRow(div, i) {
+  const [k, v] = terminalRows()[i];
+  div.innerHTML = `<span class="arrow">→</span><span class="key">${k}</span><span class="val">${v}</span>`;
+  if (i === 6) div.querySelector('.val').id = 'termStatus';
+}
+
+function tickTerminal() {
   const live = $('liveUptime');
-  const tick = () => {
-    if (!live) return;
-    live.textContent = fmtDuration(Date.now() - new Date(ADAM_BIRTHDATE).getTime());
-  };
-  tick();
-  setInterval(tick, 1000);
-
-  const ctr = $('ctrUptime');
-  if (ctr) ctr.textContent = uptimeDays().toLocaleString();
+  const duration = fmtDuration(Date.now() - new Date(ADAM_BIRTHDATE).getTime());
+  $('nsUptime').textContent = duration.split(' ')[0];
+  if (!live) return;
+  live.textContent = duration;
 }
 
 const PALETTE_ITEMS = [
@@ -717,7 +774,7 @@ const PALETTE_ITEMS = [
   { id: 'tab-projects', label: 'Projects',              sub: 'go to projects',     icon: 'layers',      tag: 'tab',   action: () => switchTab('projects') },
   { id: 'open-hotu',    label: 'Open HOTU',             sub: 'roblox parkour fan game', icon: 'gamepad-2', tag: 'project', action: () => { switchTab('projects'); setTimeout(() => openProjectModal('AW : Heart Of The Unreturned'), 320); } },
   { id: 'github',       label: 'GitHub',                sub: ADAM_GITHUB,            icon: 'github',     tag: 'link',  action: () => window.open(ADAM_GITHUB, '_blank') },
-  { id: 'copy-email',   label: 'Copy email',            sub: ADAM_EMAIL,             icon: 'mail',       tag: 'copy',  action: () => copyText(ADAM_EMAIL, 'email copied') },
+  { id: 'copy-email',   label: 'Copy email',            sub: ADAM_EMAIL,             icon: 'mail',       tag: 'copy',  action: () => copyText(ADAM_EMAIL, localText("adresse copiée","email copied")) },
   { id: 'theme-pfp',     label: 'Theme: pfp (auto)',    sub: 'derive from avatar',   icon: 'paintbrush', tag: 'theme', action: () => setThemeAndPersist('pfp') },
   { id: 'theme-midnight',label: 'Theme: midnight',      sub: 'deep blue',            icon: 'moon',       tag: 'theme', action: () => setThemeAndPersist('midnight') },
   { id: 'theme-orange',  label: 'Theme: orange',        sub: 'warm amber',           icon: 'sun',        tag: 'theme', action: () => setThemeAndPersist('orange') },
@@ -758,17 +815,44 @@ function fuzzyScore(q, s) {
   for (let i = 0; i < s.length && qi < q.length; i++) if (s[i] === q[qi]) qi++;
   return qi === q.length ? 10 : 0;
 }
+const themeNames = { pfp: "avatar", midnight: "bleu nuit", orange: "orange", rose: "vieux rose", red: "rouge", blue: "bleu", green: "vert", purple: "violet", pink: "rose", cyan: "cyan" };
+const commandLabels = {
+  "tab-home": ["Accueil", "aller à l’accueil"],
+  "tab-about": ["À propos", "en savoir plus sur moi"],
+  "tab-projects": ["Projets", "voir mes projets"],
+  "tab-uses": ["Matériel", "mon matériel et mes logiciels"],
+  "open-hotu": ["Ouvrir HOTU", "jeu de parkour sur Roblox"],
+  "copy-email": ["Copier mon adresse e-mail", ADAM_EMAIL],
+  github: ["GitHub", ADAM_GITHUB],
+  shortcuts: ["Afficher les raccourcis clavier", "touche ?"],
+  settings: ["Ouvrir les réglages"],
+  easter: ["amogus", "jouer un son aléatoire"],
+  bsod: ["Écran bleu", "touche B"],
+  matrix: ["Pluie de caractères", "touche M"]
+};
+function translateCommand(item) {
+  if (!isFrench()) return item;
+  const tags = {tab:"onglet", project:"projet", link:"lien", copy:"copie", theme:"thème", help:"aide", app:"site", fun:"bonus"};
+  const [label, sub = ""] = item.tag === 'theme'
+    ? ['Thème · ' + themeNames[item.id.slice(6)], item.id === 'theme-pfp' ? "couleurs de l’avatar" : ""]
+    : commandLabels[item.id] || [item.label, item.sub];
+  return { ...item, label, sub, tag: tags[item.tag] || item.tag };
+}
+
 function renderPalette(q) {
   const results = $('paletteResults');
   results.innerHTML = '';
-  paletteFiltered = PALETTE_ITEMS
+  paletteFiltered = PALETTE_ITEMS.map(translateCommand)
     .map(it => ({ it, score: Math.max(fuzzyScore(q, it.label), fuzzyScore(q, it.sub || ''), fuzzyScore(q, it.tag || '')) }))
     .filter(x => x.score > 0)
     .sort((a, b) => b.score - a.score)
     .map(x => x.it);
 
   if (!paletteFiltered.length) {
-    results.innerHTML = `<div class="palette-empty">no commands match "${q}"</div>`;
+    const empty = document.createElement('div');
+    empty.className = 'palette-empty';
+    empty.textContent = localText(`Aucune commande pour « ${q} »`, `No commands match "${q}"`);
+    results.append(empty);
     return;
   }
   paletteFiltered.forEach((it, i) => {
@@ -791,9 +875,9 @@ function updatePaletteActive() {
   if (active) active.scrollIntoView({ block: 'nearest' });
 }
 function copyText(t, msg) {
-  navigator.clipboard?.writeText(t).then(() => toast(msg)).catch(() => toast('clipboard blocked'));
+  navigator.clipboard?.writeText(t).then(() => toast(msg)).catch(() => toast(localText("presse-papiers bloqué", "clipboard blocked")));
 }
-function setThemeAndPersist(name) { setTheme(name); updateThemeButtons(); toast(`theme: ${name}`); }
+function setThemeAndPersist(name) { setTheme(name); updateThemeButtons(); toast(localText(`thème · ${themeNames[name]}`, `theme: ${name}`)); }
 
 function toast(msg) {
   let t = document.getElementById('__toast');
@@ -954,7 +1038,7 @@ document.getElementById('pModalImgMain').addEventListener('click', () => {
   const code = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
   let i = 0;
   window.addEventListener('keydown', e => {
-    if (e.key === code[i]) { i++; if (i === code.length) { i = 0; $('easterEgg')?.click(); toast('🎮 cheat code activated'); } }
+    if (e.key === code[i]) { i++; if (i === code.length) { i = 0; $('easterEgg')?.click(); toast(localText("🎮 code secret activé","🎮 cheat code activated")); } }
     else i = 0;
   });
 })();
@@ -1016,7 +1100,7 @@ async function renderGitLog() {
     if (!Array.isArray(commits)) throw new Error();
     body.innerHTML = commits.map(c => {
       const msg   = c.commit.message.split('\n')[0];
-      const scope = msg.includes(':') ? msg.split(':')[0] : 'update';
+      const scope = msg.includes(':') ? msg.split(':')[0] : '<span data-fr="mise à jour" data-en="update">' + localText('mise à jour', 'update') + '</span>';
       const text  = msg.includes(':') ? msg.split(':').slice(1).join(':').trim() : msg;
       const iso   = c.commit.author.date;
       const hash  = c.sha.slice(0, 7);
@@ -1027,11 +1111,11 @@ async function renderGitLog() {
       </div>`;
     }).join('');
   } catch {
-    body.innerHTML = '<div class="git-row"><span class="git-msg" style="color:var(--muted);">could not load commits</span></div>';
+    body.innerHTML = '<div class="git-row"><span class="git-msg" style="color:var(--muted);"><span data-fr="Impossible de charger les commits" data-en="could not load commits">' + localText("Impossible de charger les commits", "could not load commits") + '</span></span></div>';
   }
 }
 function refreshGitTimes() {
-  document.querySelectorAll('.git-time[data-iso]').forEach(el => {
+  document.querySelectorAll('.git-time[data-iso], .now-git-time[data-iso]').forEach(el => {
     el.textContent = relativeTime(el.dataset.iso);
   });
 }
@@ -1066,7 +1150,8 @@ async function fetchNowPlaying() {
     const el = document.getElementById('nsDiscord');
     if (el) {
       const s = STATUS_STYLES[d] || STATUS_STYLES.offline;
-      el.innerHTML = `<span class="live" style="color:${s.dot}">●</span> ${s.text}`;
+      el.innerHTML = `<span class="live" style="color:${s.dot}">●</span> <span></span>`;
+      showStatus(el.lastElementChild, s.text);
     }
   } catch {}
 }
@@ -1084,11 +1169,11 @@ async function renderNowGitLog() {
       return `<div class="now-git-row">
         <a href="${c.html_url}" target="_blank" rel="noopener" class="now-git-hash">${hash}</a>
         <span class="now-git-msg">${msg}</span>
-        <span class="now-git-time">${relativeTime(c.commit.author.date)}</span>
+        <span class="now-git-time" data-iso="${c.commit.author.date}">${relativeTime(c.commit.author.date)}</span>
       </div>`;
     }).join('');
   } catch {
-    body.innerHTML = '<div class="now-loading">failed to load commits</div>';
+    body.innerHTML = '<div class="now-loading"><span data-fr="Impossible de charger les commits" data-en="failed to load commits">' + localText("Impossible de charger les commits", "failed to load commits") + '</span></div>';
   }
 }
 
@@ -1097,7 +1182,7 @@ function populateSiteStats() {
   const cssSize = document.querySelector('link[rel="stylesheet"][href*="index.css"]') ? '43kb' : ' ';
   const jsSize = document.querySelector('script[src*="index.js"]') ? '44kb' : ' ';
   const count = document.querySelectorAll('.proj').length;
-  const fEl = document.getElementById('nsFiles'); if (fEl) fEl.textContent = files.length + ' assets';
+  const fEl = document.getElementById('nsFiles'); if (fEl) fEl.textContent = files.length + localText(" ressources", " assets");
   const cEl = document.getElementById('nsCss'); if (cEl) cEl.textContent = cssSize;
   const jEl = document.getElementById('nsJs'); if (jEl) jEl.textContent = jsSize;
   const pEl = document.getElementById('nsProjCount'); if (pEl) pEl.textContent = count;
@@ -1167,7 +1252,7 @@ function triggerBsod() {
   const iv = setInterval(() => {
     pct += Math.floor(Math.random() * 4) + 1;
     if (pct >= 100) { pct = 100; clearInterval(iv); }
-    if (pctEl) pctEl.textContent = pct + '% complete';
+    if (pctEl) pctEl.textContent = pct + localText(" % terminé", "% complete");
   }, 80);
 }
 function closeBsod() {
@@ -1209,7 +1294,7 @@ function triggerMatrix() {
     matrixRaf = requestAnimationFrame(draw);
   }
   draw();
-  toast('🟢 matrix mode   press M again to exit');
+  toast(localText("Appuie à nouveau sur M pour quitter le mode Matrix", "Press M again to exit Matrix mode"));
   setTimeout(closeMatrix, 8000);
 }
 function closeMatrix() {
@@ -1229,3 +1314,28 @@ PALETTE_ITEMS.push(
   { id: 'bsod',          label: 'BSOD',        sub: 'press B anytime',       icon: 'monitor-x', tag: 'fun',     action: () => triggerBsod() },
   { id: 'matrix',        label: 'Matrix rain', sub: 'press M anytime',       icon: 'terminal',  tag: 'fun',     action: () => triggerMatrix() }
 );
+
+
+document.addEventListener("langchange", () => {
+  const status = $("statusText");
+  if (!status.dataset.statusKey) showStatus(status, "offline");
+  document.querySelectorAll("[data-status-key]").forEach(el => showStatus(el, el.dataset.statusKey));
+  $("termOut").querySelectorAll(".row").forEach(renderTerminalRow);
+  tickTerminal();
+  refreshGitTimes();
+  if (_nowInit) {
+    updateNowStamp();
+    populateSiteStats();
+  }
+  if (paletteOpen) renderPalette($("paletteInput").value);
+  const modal = $("projectModal");
+  if (modal.classList.contains("open")) {
+    const view = $("projectViews").querySelector('[aria-pressed="true"]');
+    const selected = view ? Array.from(view.parentElement.children).indexOf(view) : -1;
+    const activeTab = $("pModalTabBtns").querySelector(".active");
+    const tab = activeTab ? Array.from(activeTab.parentElement.children).indexOf(activeTab) : -1;
+    openProjectModal(modal.dataset.project);
+    $("projectViews").children[selected]?.click();
+    $("pModalTabBtns").children[tab]?.click();
+  }
+});
